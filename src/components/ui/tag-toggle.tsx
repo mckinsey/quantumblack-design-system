@@ -14,41 +14,32 @@ type TagToggleVariant = 'default' | 'outline';
 
 type TagToggleSize = 'xs' | 'sm' | 'default' | 'lg';
 
-const overlay = (state: string, token: string) =>
-  `${state}:[background-image:linear-gradient(var(--color-stateslayer-overlay-${token}),var(--color-stateslayer-overlay-${token}))]`;
-
-const disabledGradient = overlay('disabled', 'disabled');
-
+// Tailwind only generates utilities it can read as complete literal strings,
+// so these are intentionally spelled out in full.
 const stateOverlays = [
-  overlay('hover', 'hover'),
-  `disabled:${overlay('hover', 'disabled')}!`,
-  overlay('active', 'pressed'),
-  `disabled:${overlay('active', 'disabled')}!`,
-  disabledGradient,
+  'hover:[background-image:linear-gradient(var(--color-stateslayer-overlay-hover),var(--color-stateslayer-overlay-hover))]',
+  'disabled:hover:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]!',
+  'active:[background-image:linear-gradient(var(--color-stateslayer-overlay-pressed),var(--color-stateslayer-overlay-pressed))]',
+  'disabled:active:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]!',
+  'disabled:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]',
 ];
 
 /**
  * Padding follows content: symmetric by default (matches Tag), and
  * optically balanced when a leading icon (`data-slot="icon"`) is present.
  */
-const withIcon = (padding: string) =>
-  padding
-    .split(' ')
-    .map(c => `has-[>[data-slot=icon]]:${c}`)
-    .join(' ');
-
 const iconPadding = {
   rect: {
-    xs: withIcon('pl-1 pr-2'),
-    sm: withIcon('pl-1 pr-2'),
-    default: withIcon('pl-1 pr-2'),
-    lg: withIcon('pl-2 pr-2'),
+    xs: 'has-[>[data-slot=icon]]:pl-1 has-[>[data-slot=icon]]:pr-2',
+    sm: 'has-[>[data-slot=icon]]:pl-1 has-[>[data-slot=icon]]:pr-2',
+    default: 'has-[>[data-slot=icon]]:pl-1 has-[>[data-slot=icon]]:pr-2',
+    lg: 'has-[>[data-slot=icon]]:pl-2 has-[>[data-slot=icon]]:pr-2',
   },
   pill: {
-    xs: withIcon('pl-1 pr-2'),
-    sm: withIcon('pl-2 pr-3'),
-    default: withIcon('pl-2 pr-3'),
-    lg: withIcon('pl-2 pr-3'),
+    xs: 'has-[>[data-slot=icon]]:pl-1 has-[>[data-slot=icon]]:pr-2',
+    sm: 'has-[>[data-slot=icon]]:pl-2 has-[>[data-slot=icon]]:pr-3',
+    default: 'has-[>[data-slot=icon]]:pl-2 has-[>[data-slot=icon]]:pr-3',
+    lg: 'has-[>[data-slot=icon]]:pl-2 has-[>[data-slot=icon]]:pr-3',
   },
 } as const;
 
