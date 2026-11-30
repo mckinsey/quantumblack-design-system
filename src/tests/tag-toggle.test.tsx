@@ -30,4 +30,12 @@ describe('TagToggle', () => {
     expect(el).toHaveAttribute('aria-pressed', 'true');
     expect(el).toHaveAttribute('data-pressed');
   });
+
+  it('uses icon-balanced padding classes (has-icon scoped), symmetric base otherwise', () => {
+    render(<TagToggle>Label</TagToggle>);
+    const cls = screen.getByRole('button').className;
+    expect(cls).toContain('px-1');
+    expect(cls).not.toMatch(/(^|\s)!?pr-2(\s|$)/);
+    expect(cls).toContain('has-[>[data-slot=icon]]:pr-2');
+  });
 });

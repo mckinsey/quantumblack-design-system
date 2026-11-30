@@ -14,27 +14,33 @@ type TagToggleVariant = 'default' | 'outline';
 
 type TagToggleSize = 'xs' | 'sm' | 'default' | 'lg';
 
-const hoverOverlay =
-  'hover:[background-image:linear-gradient(var(--color-stateslayer-overlay-hover),var(--color-stateslayer-overlay-hover))] disabled:hover:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]!';
+// Tailwind only generates utilities it can read as complete literal strings,
+// so these are intentionally spelled out in full.
+const stateOverlays = [
+  'hover:[background-image:linear-gradient(var(--color-stateslayer-overlay-hover),var(--color-stateslayer-overlay-hover))]',
+  'disabled:hover:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]!',
+  'active:[background-image:linear-gradient(var(--color-stateslayer-overlay-pressed),var(--color-stateslayer-overlay-pressed))]',
+  'disabled:active:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]!',
+  'disabled:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]',
+];
 
-const pressedOverlay =
-  'active:[background-image:linear-gradient(var(--color-stateslayer-overlay-pressed),var(--color-stateslayer-overlay-pressed))] disabled:active:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]!';
-
-const disabledOverlay =
-  'disabled:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]';
-
-const nonPillPadding = {
-  xs: '!pl-1 !pr-2',
-  sm: '!pl-1 !pr-2',
-  default: '!pl-1 !pr-2',
-  lg: '!px-2',
-} as const;
-
-const pillPadding = {
-  xs: '!pl-1 !pr-2',
-  sm: '!pl-2 !pr-3',
-  default: '!pl-2 !pr-3',
-  lg: '!pl-2 !pr-3',
+/**
+ * Padding follows content: symmetric by default (matches Tag), and
+ * optically balanced when a leading icon (`data-slot="icon"`) is present.
+ */
+const iconPadding = {
+  rect: {
+    xs: 'has-[>[data-slot=icon]]:pl-1 has-[>[data-slot=icon]]:pr-2',
+    sm: 'has-[>[data-slot=icon]]:pl-1 has-[>[data-slot=icon]]:pr-2',
+    default: 'has-[>[data-slot=icon]]:pl-1 has-[>[data-slot=icon]]:pr-2',
+    lg: 'has-[>[data-slot=icon]]:pl-2 has-[>[data-slot=icon]]:pr-2',
+  },
+  pill: {
+    xs: 'has-[>[data-slot=icon]]:pl-1 has-[>[data-slot=icon]]:pr-2',
+    sm: 'has-[>[data-slot=icon]]:pl-2 has-[>[data-slot=icon]]:pr-3',
+    default: 'has-[>[data-slot=icon]]:pl-2 has-[>[data-slot=icon]]:pr-3',
+    lg: 'has-[>[data-slot=icon]]:pl-2 has-[>[data-slot=icon]]:pr-3',
+  },
 } as const;
 
 function tagToggleClasses({
@@ -51,19 +57,14 @@ function tagToggleClasses({
   return cn(
     tagSizeVariants({ size, pill }),
 
-    'gap-1',
-    pill !== true && nonPillPadding[size],
-    pill === true && pillPadding[size],
-
+    iconPadding[pill ? 'pill' : 'rect'][size],
     ...tagBaseStyles('disabled'),
     'cursor-pointer group',
     'disabled:text-fg-disabled',
 
     variant === 'default' && [
       'bg-fill-muted text-fg-primary',
-      hoverOverlay,
-      pressedOverlay,
-      disabledOverlay,
+      stateOverlays,
       'focus-visible:bg-fill-muted',
       'data-pressed:bg-fill-active data-pressed:text-fg-primary-inverse',
       'data-pressed:**:data-[slot=icon]:text-fill-active-inverse',
@@ -72,9 +73,7 @@ function tagToggleClasses({
 
     variant === 'outline' && [
       'border border-stroke-tertiary text-fg-primary',
-      hoverOverlay,
-      pressedOverlay,
-      disabledOverlay,
+      stateOverlays,
       'data-pressed:border-stroke-active!',
     ],
 

@@ -352,6 +352,7 @@ import {
 import {
   TagToggleDemo,
   TagToggleDisabled,
+  TagToggleNoIcon,
   TagTogglePill,
   TagToggleSizes,
   TagToggleVariants,
@@ -724,6 +725,7 @@ export const exampleComponentMaps: Record<
     TagToggleVariants,
     TagTogglePill,
     TagToggleSizes,
+    TagToggleNoIcon,
     TagToggleDisabled,
   },
   textarea: {
