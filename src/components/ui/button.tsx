@@ -83,7 +83,7 @@ const buttonVariants = cva(
         ],
         ghost: [
           'bg-transparent text-fg-primary',
-          '[&>[data-slot=button-label]]:underline disabled:[&>[data-slot=button-label]]:no-underline aria-disabled:[&>[data-slot=button-label]]:no-underline',
+          '[&>[data-slot=button-label]]:underline',
           'hover:bg-stateslayer-overlay-hover active:bg-stateslayer-overlay-pressed',
           'focus-visible:bg-stateslayer-overlay-active-inverse data-[state=open]:bg-stateslayer-overlay-active-inverse data-[popup-open]:bg-stateslayer-overlay-active-inverse',
           'disabled:bg-transparent disabled:hover:bg-transparent disabled:active:bg-transparent',
