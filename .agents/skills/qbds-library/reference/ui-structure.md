@@ -9,12 +9,12 @@ Full filled-in sample: [example-ui-structure.json](example-ui-structure.json).
 ## Three hard rules
 
 1. **Registry and examples first.** No `newComponents` until each piece of UI has been checked against the registry and its examples.
-2. **Examples over invented composition.** For every `@qbds/<name>` you plan to use, fetch `https://designsystem.quantumblack.com/examples/<name>.json` (index: `/examples/index.json`) and match its nesting in `template` / `regions` / `how`. Never build composition from API props or layout recipes alone.
+2. **Examples over invented composition.** For every `@qbds/<name>` you plan to use, fetch `https://designsystem.quantumblack.com/examples/<name>.json` (index: `/examples/index.json`) and match its nesting in `jsx` / `regions` / `how`. Never build composition from API props or layout recipes alone.
 3. **Examples over UX chrome.** If an example conflicts with the UX sketch (what wraps what, header/rail/inset placement, control grouping), follow the example. Put a short delta in `uxAdjustments`, name the example, and tell the user in plain words. Update the story `visual` if pages or regions change.
 
 ## Checklist for every UI piece
 
-1. Find the `@qbds/<name>` in [`registry.json`](https://github.com/mckinsey/quantumblack-design-system/blob/main/registry.json). Use that exact name in `template`, `regions` and `installs`.
+1. Find the `@qbds/<name>` in [`registry.json`](https://github.com/mckinsey/quantumblack-design-system/blob/main/registry.json). Use that exact name in `jsx`, `regions` and `installs`.
 2. Read its API: `src/components/ui/<name>.tsx` or `/r/<name>.json`.
 3. Fetch its example and pick the one that fits the **use case** (e.g. sidebar → `SidebarApp` for an app shell). Record URL + example name on the region. Strip site-only imports (`@/components/registry/*`, `@/lib/demo-utils`) but keep the QBDS nesting.
 4. Example missing → use GitHub `src/app/demo/[name]/ui/<name>.tsx` and say so in `example`. Neither exists → note it and ask the user.
@@ -39,7 +39,7 @@ Full filled-in sample: [example-ui-structure.json](example-ui-structure.json).
 | Field           | Rule                                                                                                                                                                     |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `uxAdjustments` | Every UX shift caused by an example; `[]` if none.                                                                                                                       |
-| `template`      | Full-page tree; nesting follows the chosen examples. Domain content comes from the stories.                                                                              |
+| `jsx`           | Full-page tree; nesting follows the chosen examples. Domain content comes from the stories.                                                                              |
 | `regions[]`     | Every visible region: `region`, `components`, `example` (required when it uses `@qbds/…`), `layout`, `tokens`, optional `notes`. `layout` describes the example pattern. |
 | `installs`      | Only names verified in `registry.json`; the union of all `@qbds/…` in regions and `newComponents.compose`.                                                               |
 | `newComponents` | `[]` when registry plus composition covers everything. Otherwise every field below; a `how`-only stub is not confirmable.                                                |
@@ -50,4 +50,4 @@ Full filled-in sample: [example-ui-structure.json](example-ui-structure.json).
 
 ## Confirm
 
-Present per [Showing a step to the user](../../qb-frontend-react/SKILL.md#showing-a-step-to-the-user) and say the `uxAdjustments` in the Markdown, not only the JSON. On confirm set `ui_structure.status = "confirmed"`, then open [build.md](../../qb-frontend-react/reference/build.md).
+Present per [Showing a step to the user](../../qb-frontend-react/SKILL.md#showing-a-step-to-the-user) and say the `uxAdjustments` in the Markdown, not only the JSON. On confirm set `ui_structure.status = "confirmed"`, then open [build-react-ui.md](../../qb-frontend-react/reference/build-react-ui.md).

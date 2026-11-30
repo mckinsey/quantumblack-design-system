@@ -40,7 +40,7 @@ Whatever the source, a name is only real once it has been installed or has passe
 {
   "status": "draft",
   "uxAdjustments": [],
-  "template": "<AppShell>\n  <Sidebar />\n  <Main>\n    <PageHeader />\n    <KpiRow />\n    <ActivityTable />\n  </Main>\n</AppShell>",
+  "jsx": "<AppShell>\n  <Sidebar />\n  <Main>\n    <PageHeader />\n    <KpiRow />\n    <ActivityTable />\n  </Main>\n</AppShell>",
   "regions": [
     {
       "region": "shell",
@@ -56,14 +56,14 @@ Whatever the source, a name is only real once it has been installed or has passe
 }
 ```
 
-| Field           | Meaning                                                                                                                      |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `status`        | `draft` \| `confirmed`                                                                                                       |
-| `uxAdjustments` | UX shifts taken to match documented compositions; `[]` if none                                                               |
-| `template`      | Rough component tree in the framework’s template syntax (JSX for React, an HTML template for Angular); every component named |
-| `regions`       | Ordered build map: components, example, layout, tokens, notes                                                                |
-| `installs`      | Design-system components to add; only names that actually exist                                                              |
-| `newComponents` | Local components — full spec, last resort (fields below)                                                                     |
+| Field           | Meaning                                                         |
+| --------------- | --------------------------------------------------------------- |
+| `status`        | `draft` \| `confirmed`                                          |
+| `uxAdjustments` | UX shifts taken to match documented compositions; `[]` if none  |
+| `jsx`           | Rough JSX tree; every component named                           |
+| `regions`       | Ordered build map: components, example, layout, tokens, notes   |
+| `installs`      | Design-system components to add; only names that actually exist |
+| `newComponents` | Local components — full spec, last resort (fields below)        |
 
 ### `newComponents[]` fields
 
@@ -71,4 +71,4 @@ Whatever the source, a name is only real once it has been installed or has passe
 
 ## Confirm
 
-Present per [SKILL.md § Showing a step to the user](../SKILL.md#showing-a-step-to-the-user). Call out `uxAdjustments` in the Markdown, not only in JSON. Confirm → `ui_structure.status = "confirmed"`. Then open [build.md](build.md).
+Present per [SKILL.md § Showing a step to the user](../SKILL.md#showing-a-step-to-the-user). Call out `uxAdjustments` in the Markdown, not only in JSON. Confirm → `ui_structure.status = "confirmed"`. Then open [build-react-ui.md](build-react-ui.md).
