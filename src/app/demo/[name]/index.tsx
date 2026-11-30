@@ -126,6 +126,15 @@ import {
   examples as contextMenuExamples,
 } from '@/app/demo/[name]/ui/context-menu';
 import {
+  TableOrderedList,
+  TableRoadmap,
+  TableSimpleList,
+  TableUsageMetrics,
+  TableUsageSummary,
+  dataTable,
+  examples as dataTableExamples,
+} from '@/app/demo/[name]/ui/data-table';
+import {
   DatePickerDemo,
   DatePickerDisabled,
   DatePickerRange,
@@ -306,8 +315,10 @@ import {
   examples as switchExamples,
 } from '@/app/demo/[name]/ui/switch';
 import {
-  TableRich,
-  TableSizes,
+  TableDatasetSchema,
+  TableDefault,
+  TableDensity,
+  TableRowStates,
   table,
   examples as tableExamples,
 } from '@/app/demo/[name]/ui/table';
@@ -341,6 +352,7 @@ import {
 import {
   TagToggleDemo,
   TagToggleDisabled,
+  TagToggleNoIcon,
   TagTogglePill,
   TagToggleSizes,
   TagToggleVariants,
@@ -405,6 +417,9 @@ import type { ExampleMeta } from '@/lib/registry';
 // Legacy Demo interface (old format)
 interface Demo {
   name: string;
+  previewClassName?: string;
+  showInstallation?: boolean;
+  showApi?: boolean;
   components?: {
     [name: string]: ReactNode | ReactElement;
   };
@@ -671,9 +686,18 @@ export const exampleComponentMaps: Record<
     SwitchDisabled,
     SwitchStates,
   },
+  'data-table': {
+    TableSimpleList,
+    TableOrderedList,
+    TableUsageMetrics,
+    TableUsageSummary,
+    TableRoadmap,
+  },
   table: {
-    TableSizes,
-    TableRich,
+    TableDefault,
+    TableRowStates,
+    TableDensity,
+    TableDatasetSchema,
   },
   tabs: {
     TabsDemo,
@@ -701,6 +725,7 @@ export const exampleComponentMaps: Record<
     TagToggleVariants,
     TagTogglePill,
     TagToggleSizes,
+    TagToggleNoIcon,
     TagToggleDisabled,
   },
   textarea: {
@@ -772,6 +797,7 @@ export const examplesMeta: Record<string, ExampleMeta[]> = {
   stepper: stepperExamples,
   sonner: sonnerExamples,
   switch: switchExamples,
+  'data-table': dataTableExamples,
   table: tableExamples,
   tabs: tabsExamples,
   tag: tagExamples,
@@ -950,6 +976,11 @@ export const demos: { [name: string]: Demo | NewDemo } = {
     ...switchComponent,
     examples: switchExamples,
     exampleComponents: exampleComponentMaps.switch,
+  },
+  'data-table': {
+    ...dataTable,
+    examples: dataTableExamples,
+    exampleComponents: exampleComponentMaps['data-table'],
   },
   table: {
     ...table,

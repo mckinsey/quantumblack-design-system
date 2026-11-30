@@ -162,7 +162,10 @@ export default function RegistryItemPage() {
           exampleCodeMap={exampleCodeMap || undefined}
           primaryExample={primaryExample}
           primaryExampleCode={primaryExampleCode}
+          previewClassName={demo?.previewClassName}
           docs={docs}
+          showInstallation={demo?.showInstallation}
+          showApi={demo?.showApi}
         />
       </div>
     </div>
