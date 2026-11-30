@@ -31,4 +31,24 @@ describe('Button', () => {
 
     expect(onClick).not.toHaveBeenCalled();
   });
+
+  it('scopes the ghost underline to the generated label, not consumer spans', () => {
+    render(
+      <Button variant="ghost">
+        Label
+        <span data-testid="custom">3</span>
+      </Button>,
+    );
+
+    const button = screen.getByRole('button');
+    expect(button.className).toContain(
+      '[&>[data-slot=button-label]]:underline',
+    );
+    expect(button.className).not.toContain('[&>span');
+    expect(screen.getByText('Label')).toHaveAttribute(
+      'data-slot',
+      'button-label',
+    );
+    expect(screen.getByTestId('custom')).not.toHaveAttribute('data-slot');
+  });
 });
