@@ -12,7 +12,8 @@ Read the host app or product if one is named; don't guess. Then settle these, as
 | -------------------------------------------------------------------------------- | --------------------------------------------------- |
 | What is the one outcome, for whom?                                               | `goal`, `actors`                                    |
 | Where does it live? New app, new pages in an existing app, or a slice of a page? | `delivery` ([delivery-modes.md](delivery-modes.md)) |
-| Which design system? Default QBDS                                                | `designSystem`                                      |
+| Which framework? Default React; Angular if named or if the host app is Angular   | `framework`                                         |
+| Which design system? Default QBDS for React; ask for any other framework         | `designSystem`                                      |
 | Must it match an existing look?                                                  | `context`                                           |
 | What is in, and what is out?                                                     | `scope`, `constraints`                              |
 | Real data or dummy data? If the brief names an API, does it actually work?       | `scope` / `assumptions` / `constraints`             |
@@ -43,6 +44,7 @@ If it is unreachable, or you can't learn the response shape from the brief:
   "status": "draft",
   "goal": "Analysts can see key metrics at a glance and drill into recent activity.",
   "actors": ["analyst", "ops lead"],
+  "framework": "React",
   "designSystem": "QBDS",
   "delivery": {
     "mode": "pages",
@@ -68,7 +70,8 @@ If it is unreachable, or you can't learn the response shape from the brief:
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `goal`          | One sentence: who gets what outcome. One goal only — no stories or screen detail.                                                                      |
 | `actors`        | Who it is for (optional).                                                                                                                              |
-| `designSystem`  | `"QBDS"` by default, or the one the user named. Shown to the user so they can change it.                                                               |
+| `framework`     | `"React"` by default, or `"Angular"` / the one the user named. Shown to the user so they can change it. Picks the file under `reference/frameworks/`.  |
+| `designSystem`  | `"QBDS"` by default for React, or the one the user named. Shown to the user so they can change it.                                                     |
 | `delivery`      | `mode` + `hostApp` / `route` / `mount` / `targets`. See [delivery-modes.md](delivery-modes.md).                                                        |
 | `context`       | What the host or reference product looks like, and “match this” notes. No component lists.                                                             |
 | `scope`         | Short capability or screen names the user picked, e.g. `"Tokens screen"`. Out of scope is what they didn't pick; note big exclusions in `constraints`. |
@@ -81,4 +84,4 @@ If it is unreachable, or you can't learn the response shape from the brief:
 
 ## Confirm
 
-Show the user per [SKILL.md § Showing a step to the user](../SKILL.md#showing-a-step-to-the-user). They agree to `goal`, `designSystem`, `delivery`, `context`, `scope`, `constraints` and `success`, and `openQuestions` is `[]`. Delivery needs its required values ([delivery-modes.md](delivery-modes.md#pick-one-mode)). Then set `status` to `confirmed` and open [ux-design.md](ux-design.md).
+Show the user per [SKILL.md § Showing a step to the user](../SKILL.md#showing-a-step-to-the-user). They agree to `goal`, `framework`, `designSystem`, `delivery`, `context`, `scope`, `constraints` and `success`, and `openQuestions` is `[]`. Delivery needs its required values ([delivery-modes.md](delivery-modes.md#pick-one-mode)). Then set `status` to `confirmed` and open [ux-design.md](ux-design.md).

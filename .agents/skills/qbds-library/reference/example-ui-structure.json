@@ -3,7 +3,7 @@
   "uxAdjustments": [
     "Shell: UX put page header inside the rail; SidebarApp keeps header outside SidebarProvider — followed example"
   ],
-  "jsx": "<AppShell>\n  <Navbar />\n  <Sidebar />\n  <Main>\n    <PageHeader />\n    <FilterBar />\n    <KpiRow />\n    <ChartGrid />\n    <ActivityTable />\n  </Main>\n</AppShell>",
+  "template": "<AppShell>\n  <Navbar />\n  <Sidebar />\n  <Main>\n    <PageHeader />\n    <FilterBar />\n    <KpiRow />\n    <ChartGrid />\n    <ActivityTable />\n  </Main>\n</AppShell>",
   "regions": [
     {
       "region": "shell",

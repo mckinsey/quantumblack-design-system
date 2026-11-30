@@ -1,6 +1,6 @@
 # Charts — QBDS styling
 
-**Open when:** styling or wiring charts in a QBDS app. Choosing the chart type and writing titles: [qb-frontend-react charts.md](../../qb-frontend-react/reference/charts.md).
+**Open when:** styling or wiring charts in a QBDS app. Choosing the chart type and writing titles: [qb-frontend charts.md](../../qb-frontend/reference/charts.md).
 
 **Also read:** [TOKENS.md](https://github.com/mckinsey/quantumblack-design-system/blob/main/docs/TOKENS.md) for card chrome · [DESIGN.md § Chart colours](https://github.com/mckinsey/quantumblack-design-system/blob/main/docs/DESIGN.md#chart-colours) for the full upstream colour tables · dashboard card height / KPI / filters → [app-layout-archetypes.md](app-layout-archetypes.md#analytics--dashboard).
 

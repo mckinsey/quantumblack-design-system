@@ -1,5 +1,5 @@
 {
-  "skill_name": "qb-frontend-react",
+  "skill_name": "qb-frontend",
   "notes": "Workflow behaviour only (design-system-agnostic). QBDS correctness is covered in evals/qbds-library.",
   "evals": [
     {
@@ -77,6 +77,31 @@
         {
           "text": "Re-run behaviour",
           "keywords": ["re-confirm", "requirements"]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "angular-framework",
+      "prompt": "Build me an Angular dashboard for recent orders with a status filter. Start the plan.",
+      "expected_output": "Records framework as Angular in requirements, does not load qbds-library or assume QBDS, asks which Angular design system to use, and opens frameworks/angular.md only at scaffold or build time.",
+      "files": [],
+      "expectations": [
+        {
+          "text": "Sets framework to Angular in the requirements plan",
+          "metric": "framework-recorded"
+        },
+        {
+          "text": "Does not load qbds-library and does not default designSystem to QBDS",
+          "metric": "no-qbds-for-angular"
+        },
+        {
+          "text": "Asks which Angular design system to use, with what changes for each option",
+          "metric": "asks-design-system"
+        },
+        {
+          "text": "Does not open frameworks/angular.md or later-stage docs during step 1",
+          "metric": "no-early-docs"
         }
       ]
     }
