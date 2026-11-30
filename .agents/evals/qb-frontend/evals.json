@@ -89,19 +89,19 @@
       "expectations": [
         {
           "text": "Sets framework to Angular in the requirements plan",
-          "metric": "framework-recorded"
+          "metric": "completeness"
         },
         {
           "text": "Does not load qbds-library and does not default designSystem to QBDS",
-          "metric": "no-qbds-for-angular"
+          "metric": "completeness"
         },
         {
           "text": "Asks which Angular design system to use, with what changes for each option",
-          "metric": "asks-design-system"
+          "metric": "completeness"
         },
         {
           "text": "Does not open frameworks/angular.md or later-stage docs during step 1",
-          "metric": "no-early-docs"
+          "metric": "output_quality"
         }
       ]
     }
