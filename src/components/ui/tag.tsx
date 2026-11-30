@@ -83,7 +83,7 @@ const tagSizeVariants = cva('inline-flex items-center w-fit px-1 gap-1', {
       lg: 'h-8 label-large-primary',
     },
     pill: {
-      false: 'rounded-none !px-1',
+      false: 'rounded-none px-1',
       true: 'rounded-full px-2',
     },
   },
