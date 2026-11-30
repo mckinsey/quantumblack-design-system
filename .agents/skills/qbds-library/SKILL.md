@@ -27,7 +27,9 @@ New app folder — never hand-roll:
 | Vite / SPA / unnamed    | [setup-qbds-vite.sh](reference/scripts/setup-qbds-vite.sh) **(default)** |
 | Next / SSR / App Router | [setup-qbds-next.sh](reference/scripts/setup-qbds-next.sh)               |
 
-`bash <path>/setup-qbds-vite.sh <folder>` (or next). Folder name only; optional extra `@qbds/…` args. Scripts reject any existing path.
+`bash <path>/setup-qbds-vite.sh <folder>` (or next). Folder name only; optional extra `@qbds/…` args. Scripts reject any existing path (to scaffold into a folder that already has files, see [delivery-modes.md](../qb-frontend-react/reference/delivery-modes.md#new-app-folder)).
+
+After scaffolding, the Vite starter's leftovers remain: replace the demo `App.tsx` / `App.css` / assets, set the real package name in `package.json`, and add a test runner (for example Vitest) if the brief asks for tests. The scaffold lints with oxlint, not ESLint.
 
 ## Open when you need
 
@@ -50,5 +52,7 @@ New app folder — never hand-roll:
 
 Every product header needs a logo; if none is given, ask for it. For a QBDS application use:
 
-- Light mode: https://designsystem.quantumblack.com/assets/logos/qb-logo-white.svg
-- Dark mode: https://designsystem.quantumblack.com/assets/logos/qb-logo-black.svg
+The file name says the colour of the logo's text, not of the page:
+
+- Dark theme (the default): https://designsystem.quantumblack.com/assets/logos/qb-logo-white.svg
+- Light theme: https://designsystem.quantumblack.com/assets/logos/qb-logo-black.svg (dark ink, `#051C2C`; invisible on a dark background)
