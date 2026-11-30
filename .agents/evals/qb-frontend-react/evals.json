@@ -1,5 +1,5 @@
 {
-  "skill_name": "qb-frontend",
+  "skill_name": "qb-frontend-react",
   "notes": "Workflow behaviour only (design-system-agnostic). QBDS correctness is covered in evals/qbds-library.",
   "evals": [
     {

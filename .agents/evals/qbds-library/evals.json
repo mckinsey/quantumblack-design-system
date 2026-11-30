@@ -1,6 +1,6 @@
 {
   "skill_name": "qbds-library",
-  "notes": "QBDS-specific behaviour (React / @qbds). Run with qb-frontend loaded for staged builds. Three prompts tried against the skills.",
+  "notes": "QBDS-specific behaviour (React / @qbds). Run with qb-frontend-react loaded for staged builds. Three prompts tried against the skills.",
   "evals": [
     {
       "id": 0,

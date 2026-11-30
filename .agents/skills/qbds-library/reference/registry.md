@@ -2,7 +2,7 @@
 
 Use after Vite/Next already has `@qbds` (setup script, host app, or partial install below).
 
-**New folder:** [delivery-modes.md](../../qb-frontend/reference/delivery-modes.md) — [setup-qbds-vite.sh](scripts/setup-qbds-vite.sh) (default) or [setup-qbds-next.sh](scripts/setup-qbds-next.sh). Do not hand-roll.
+**New folder:** [delivery-modes.md](../../qb-frontend-react/reference/delivery-modes.md) — [setup-qbds-vite.sh](scripts/setup-qbds-vite.sh) (default) or [setup-qbds-next.sh](scripts/setup-qbds-next.sh). Do not hand-roll.
 
 **Tokens / visual:** [TOKENS.md](https://github.com/mckinsey/quantumblack-design-system/blob/main/docs/TOKENS.md) · [DESIGN.md](https://github.com/mckinsey/quantumblack-design-system/blob/main/docs/DESIGN.md) · layouts: [app-layout-archetypes.md](app-layout-archetypes.md)
 

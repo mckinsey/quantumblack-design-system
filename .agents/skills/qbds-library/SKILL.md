@@ -1,11 +1,11 @@
 ---
 name: qbds-library
-description: 'Everything about the QuantumBlack Design System (QBDS, @qbds shadcn registry) for React: design rules and tokens, installing @qbds components, registry and usage examples, Vite/Next scaffold scripts, app shell and layout recipes, chart styling and colours, logo guidelines. Use whenever work touches @qbds / QBDS — building, installing, wiring, styling or answering questions about it. For planned multi-stage UI builds, pair with qb-frontend.'
+description: 'Everything about the QuantumBlack Design System (QBDS, @qbds shadcn registry) for React: design rules and tokens, installing @qbds components, registry and usage examples, Vite/Next scaffold scripts, app shell and layout recipes, chart styling and colours, logo guidelines. Use whenever work touches @qbds / QBDS — building, installing, wiring, styling or answering questions about it. For planned multi-stage UI builds, pair with qb-frontend-react.'
 ---
 
 # qbds-library
 
-The single source for QBDS knowledge. The [qb-frontend](../qb-frontend/SKILL.md) skill owns the plan-and-build **workflow** and delegates every QBDS-specific step here. This skill also works on its own for quick QBDS tasks (add a component, fix a token, scaffold an app, style a chart).
+The single source for QBDS knowledge. The [qb-frontend-react](../qb-frontend-react/SKILL.md) skill owns the plan-and-build **workflow** and delegates every QBDS-specific step here. This skill also works on its own for quick QBDS tasks (add a component, fix a token, scaffold an app, style a chart).
 
 ## Foundations
 
@@ -27,19 +27,19 @@ New app folder — never hand-roll:
 | Vite / SPA / unnamed    | [setup-qbds-vite.sh](reference/scripts/setup-qbds-vite.sh) **(default)** |
 | Next / SSR / App Router | [setup-qbds-next.sh](reference/scripts/setup-qbds-next.sh)               |
 
-`bash <path>/setup-qbds-vite.sh <folder>` (or next). Folder name only; optional extra `@qbds/…` args. Scripts reject any existing path (to scaffold into a folder that already has files, see [delivery-modes.md](../qb-frontend/reference/delivery-modes.md#new-app-folder)).
+`bash <path>/setup-qbds-vite.sh <folder>` (or next). Folder name only; optional extra `@qbds/…` args. Scripts reject any existing path (to scaffold into a folder that already has files, see [delivery-modes.md](../qb-frontend-react/reference/delivery-modes.md#new-app-folder)).
 
 After scaffolding, the Vite starter's leftovers remain: replace the demo `App.tsx` / `App.css` / assets, set the real package name in `package.json`, and add a test runner (for example Vitest) if the brief asks for tests. The scaffold lints with oxlint, not ESLint.
 
 ## Open when you need
 
-| Need                                                                     | Open                                                           |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| Add `@qbds` components, partial install, `globals.css`, missing names    | [registry.md](reference/registry.md)                           |
-| Plan stage 3 for a QBDS app (template, regions, installs, newComponents) | [ui-structure.md](reference/ui-structure.md)                   |
-| App shell, sidebar nesting, page recipes (dashboard, form, table)        | [app-layout-archetypes.md](reference/app-layout-archetypes.md) |
-| Chart styling: card chrome, colours, qualitative palette, theme          | [charts.md](reference/charts.md)                               |
-| Which chart type and how to title it (generic)                           | [qb-frontend charts.md](../qb-frontend/reference/charts.md)    |
+| Need                                                                     | Open                                                                    |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| Add `@qbds` components, partial install, `globals.css`, missing names    | [registry.md](reference/registry.md)                                    |
+| Plan stage 3 for a QBDS app (template, regions, installs, newComponents) | [ui-structure.md](reference/ui-structure.md)                            |
+| App shell, sidebar nesting, page recipes (dashboard, form, table)        | [app-layout-archetypes.md](reference/app-layout-archetypes.md)          |
+| Chart styling: card chrome, colours, qualitative palette, theme          | [charts.md](reference/charts.md)                                        |
+| Which chart type and how to title it (generic)                           | [qb-frontend-react charts.md](../qb-frontend-react/reference/charts.md) |
 
 ## Hard rules
 

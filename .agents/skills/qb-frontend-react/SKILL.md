@@ -1,9 +1,9 @@
 ---
-name: qb-frontend
+name: qb-frontend-react
 description: 'Build any front-end UI feature in four confirmed steps: requirements, UX, UI structure, build. Use for dashboards, app shells, new pages, in-app features, greenfield apps or chart wiring. React by default, Angular on request; uses QuantumBlack Design System (QBDS / @qbds) by default for React; if the user names another framework or design system, use that instead.'
 ---
 
-# qb-frontend
+# qb-frontend-react
 
 Whenever the user wants to build any UI, they go through **four steps**. Each step ends with the user confirming before the next begins. No UI code is written until step 3 is confirmed.
 

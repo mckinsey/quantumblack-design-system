@@ -1,6 +1,6 @@
 # Stage 3 — UI structure (QBDS)
 
-Open this **only after** `uxdesign.status` is `confirmed`. No UI code yet. Extends the generic [Stage 3](../../qb-frontend/reference/ui-structure.md) with QBDS registry and example gates.
+Open this **only after** `uxdesign.status` is `confirmed`. No UI code yet. Extends the generic [Stage 3](../../qb-frontend-react/reference/ui-structure.md) with QBDS registry and example gates.
 
 Turn the confirmed UX `context` and `stories[]` into a structure a builder can implement without guessing tokens, layout or behaviour. Keep domain content and flows from UX; for `@qbds` chrome and nesting, **follow the example composition**.
 
@@ -31,7 +31,7 @@ Full filled-in sample: [example-ui-structure.json](example-ui-structure.json).
 | App shell, KPI, filters, page recipes | [app-layout-archetypes.md](app-layout-archetypes.md) — after examples, not instead of them |
 | Charts: styling and colours           | [charts.md](charts.md)                                                                     |
 | Missing names / fallbacks             | [registry.md](registry.md)                                                                 |
-| How delivery mode shapes structure    | [delivery-modes.md](../../qb-frontend/reference/delivery-modes.md)                         |
+| How delivery mode shapes structure    | [delivery-modes.md](../../qb-frontend-react/reference/delivery-modes.md)                   |
 | Focus ring                            | `focus-visible:ring-stroke-status-focus`                                                   |
 
 ## What to fill
@@ -50,4 +50,4 @@ Full filled-in sample: [example-ui-structure.json](example-ui-structure.json).
 
 ## Confirm
 
-Present per [Showing a step to the user](../../qb-frontend/SKILL.md#showing-a-step-to-the-user) and say the `uxAdjustments` in the Markdown, not only the JSON. On confirm set `ui_structure.status = "confirmed"`, then open [build.md](../../qb-frontend/reference/build.md).
+Present per [Showing a step to the user](../../qb-frontend-react/SKILL.md#showing-a-step-to-the-user) and say the `uxAdjustments` in the Markdown, not only the JSON. On confirm set `ui_structure.status = "confirmed"`, then open [build.md](../../qb-frontend-react/reference/build.md).
