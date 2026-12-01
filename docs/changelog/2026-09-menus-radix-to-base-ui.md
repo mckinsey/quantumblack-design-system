@@ -16,7 +16,7 @@ The content structure is Portal, Positioner, Popup. QBDS styling, size context, 
 - `loopFocus` defaults to true.
 - Content default `align` is `start` (it was `center`).
 - Opening the menu does not move focus into it.
-- The open state is exposed as `data-popup-open`, not `data-state="open"`.
+- Open-state attributes changed. The trigger gets `data-popup-open`, and the popup content gets `data-open` and `data-closed`. Neither uses `data-state="open"` any more.
 
 ## Existing projects
 
@@ -36,5 +36,5 @@ Re-run `npx shadcn@latest add @qbds/dropdown-menu`, then update your usage.
 
 - Triggers that are not a native button need `nativeButton={false}` on `DropdownMenuTrigger`.
 - Pass `align` explicitly if you relied on the old centered default.
-- Update custom selectors that matched `data-state="open"`.
+- Update custom selectors that matched `data-state="open"`: use `data-popup-open` on triggers and `data-open` or `data-closed` on popup content.
 - Remove `@radix-ui/react-dropdown-menu` from your dependencies once nothing else imports it.

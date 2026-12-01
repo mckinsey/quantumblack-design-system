@@ -11,7 +11,7 @@ These components no longer use Radix `Slot`, so `@radix-ui/react-slot` is not ne
 ## What changed
 
 - `asChild` is removed and `render` is added on `IconShell`.
-- The same change applies to these sidebar parts: `SidebarMenuButton`, `SidebarMenuAction`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarNavIconButton`, `SidebarNavUtilityButton` and `SidebarNavMenuButton`.
+- The same change applies to these sidebar parts: `SidebarMenuButton`, `SidebarMenuSubButton`, `SidebarMenuAction`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarNavIconButton`, `SidebarNavUtilityButton`, `SidebarNavMenuButton` and `SidebarNavMenuSubButton`.
 - `Sidebar` and `SidebarNav` themselves are containers and do not take `render`.
 - `Tag` keeps the same props. It has a fixed `div` root, and only its internal remove button changed.
 
@@ -36,6 +36,20 @@ Re-run `npx shadcn@latest add @qbds/icon-shell @qbds/sidebar`. The `sidebar` ite
     </button>
   }
 />
+```
+
+`SidebarNavMenuButton` and `SidebarNavMenuSubButton` build their label layout from `children`, so keep the label and icons as direct children and pass an empty host element in `render`.
+
+```tsx
+// Before
+<SidebarNavMenuButton asChild>
+  <a href="/settings">Settings</a>
+</SidebarNavMenuButton>
+
+// After
+<SidebarNavMenuButton render={<a href="/settings" />}>
+  Settings
+</SidebarNavMenuButton>
 ```
 
 Search your code for `asChild` on the components listed above and convert each one.
