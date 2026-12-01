@@ -51,6 +51,18 @@ Pick the narrowest scope that fits.
 
 Component name for component work. Demo name for demo-only fixes.
 
+## Changelog
+
+If a PR changes what consumers of a copied component must do (removed or renamed props, changed defaults, removed components, new dependencies), add an entry in `docs/changelog/`.
+
+- File name: `YYYY-MM-<short-slug>.md`
+- Frontmatter: `title` (`Month YYYY - Title`), `description` (one sentence), `date` (`YYYY-MM-DD`, used for sorting)
+- Opening lines: say what changed and whether consumers need to act
+- Sections: `## What changed`, `## Existing projects` (re-run command, before/after code)
+- Mark breaking commits with `!`, e.g. `refactor(popover)!: drop size prop`
+
+The latest five entries show in full on `/changelog`, older ones in a "More Updates" list. Each entry also has its own page at `/changelog/<slug>`. Skip the entry for internal refactors, demo-only and docs-only changes.
+
 ## PR description
 
 ```markdown
