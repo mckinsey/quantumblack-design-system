@@ -56,7 +56,7 @@
     "react-dom": "19.2.8",
     "react-hook-form": "^7.60.0",
     "react-markdown": "^10.1.0",
-    "react-router": "^8.3.0",
+    "react-router": "^8.5.1",
     "shiki": "^1.29.2",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
