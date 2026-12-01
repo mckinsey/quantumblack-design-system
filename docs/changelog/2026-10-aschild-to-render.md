@@ -1,22 +1,23 @@
 ---
 title: October 2026 - asChild replaced by Base UI render
-description: IconShell, Sidebar, SidebarNav and Tag take a render prop instead of asChild.
+description: IconShell and the Sidebar and SidebarNav button parts take a render prop instead of asChild.
 date: 2026-10-02
 ---
 
-**`asChild` is gone from `IconShell`, `Sidebar`, `SidebarNav` and `Tag`.** Pass the element to render through the Base UI `render` prop instead. Code that still uses `asChild` needs updating.
+**`asChild` is gone from `IconShell` and from the Sidebar and SidebarNav button parts.** Pass the element to render through the `render` prop instead. Code that still uses `asChild` on these needs updating.
 
 These components no longer use Radix `Slot`, so `@radix-ui/react-slot` is not needed by them.
 
 ## What changed
 
-- `asChild` is removed from `icon-shell`, `sidebar`, `sidebar-nav` and `tag`.
-- The element to render goes in `render`, with its own props.
-- The registry items declare their Base UI dependencies, so `npx shadcn add` installs them.
+- `asChild` is removed and `render` is added on `IconShell`.
+- The same change applies to these sidebar parts: `SidebarMenuButton`, `SidebarMenuAction`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarNavIconButton`, `SidebarNavUtilityButton` and `SidebarNavMenuButton`.
+- `Sidebar` and `SidebarNav` themselves are containers and do not take `render`.
+- `Tag` keeps the same props. It has a fixed `div` root, and only its internal remove button changed.
 
 ## Existing projects
 
-Re-run `npx shadcn@latest add @qbds/icon-shell @qbds/sidebar @qbds/sidebar-nav @qbds/tag`, then move each child element into `render`.
+Re-run `npx shadcn@latest add @qbds/icon-shell @qbds/sidebar`. The `sidebar` item includes `sidebar-nav`. Then move each child element into `render`.
 
 ```tsx
 // Before
@@ -37,4 +38,4 @@ Re-run `npx shadcn@latest add @qbds/icon-shell @qbds/sidebar @qbds/sidebar-nav @
 />
 ```
 
-Search your code for `asChild` on these components and convert each one. If the rendered element is not a native button, also set `nativeButton={false}`.
+Search your code for `asChild` on the components listed above and convert each one.
