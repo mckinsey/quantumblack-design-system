@@ -33,10 +33,10 @@ npm run verify && npm run figma:parse
 **Completeness review.** Before finishing, check the diff yourself and confirm each exists and is wired up; fix or report any gap:
 
 - `src/components/ui/<name>.tsx`
-- Demo `src/app/demo/[name]/ui/<name>.tsx`, imported in `src/app/demo/[name]/index.tsx`
+- Demo `src/app/demo/[name]/ui/<name>.tsx`, imported and registered in `src/app/demo/[name]/index.tsx` (`exampleComponentMaps`, `examplesMeta`, `demos`)
 - `src/tests/<name>.test.tsx`
 - `registry.json` `registry:ui` entry listing the ui file
-- `code-connect/<name>*.figma.ts` template(s), never `.figma.tsx`, with `FIGMA_URL_QBDS_*` placeholders in `.env.example`
+- `code-connect/<name>*.figma.ts` template(s) that map this component (open each; a similarly prefixed file for another component does not count), never `.figma.tsx`, with `FIGMA_URL_QBDS_*` placeholders in `.env.example`
 - `docs/changelog/` entry only if existing consumers must change something
 
 Ask before continuing when: Figma axis has no sensible React expression, sibling contradicts shadcn naming, export list exceeds closest shadcn sibling without Figma reason, or a new token is needed.
