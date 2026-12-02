@@ -28,7 +28,7 @@ Before `build`: output export list (one-line purpose each) + the full prop table
 npm run verify && npm run figma:parse
 ```
 
-`verify` = lint, typecheck, unit tests, registry build. Fix until both pass.
+`verify` = lint, typecheck, unit tests, registry build. Fix until both pass. Triage individually when `&&` hides failures. `npm run prettier:fix` for format. Prop surface change → return to `api`, re-show prop list, continue forward.
 
 **Completeness review.** Before finishing, check the diff yourself and confirm each exists and is wired up; fix or report any gap:
 
@@ -38,6 +38,5 @@ npm run verify && npm run figma:parse
 - `registry.json` `registry:ui` entry listing the ui file
 - `code-connect/<name>*.figma.ts` template(s), never `.figma.tsx`, with `FIGMA_URL_QBDS_*` placeholders in `.env.example`
 - `docs/changelog/` entry only if existing consumers must change something
-  Triage individually when `&&` hides failures. `npm run prettier:fix` for format. Prop surface change → return to `api`, re-show prop list, continue forward.
 
 Ask before continuing when: Figma axis has no sensible React expression, sibling contradicts shadcn naming, export list exceeds closest shadcn sibling without Figma reason, or a new token is needed.
