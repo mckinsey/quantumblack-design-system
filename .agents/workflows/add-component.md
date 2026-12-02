@@ -11,7 +11,7 @@ inputs:
     description: kebab-case component name, e.g. `file-tree`. Must not already exist in `src/components/ui/`
   - name: code_connect_urls
     required: false
-    description: Figma node URLs for Code Connect, one per mapped variant set. Used only to derive env var names; never committed
+    description: Figma node URLs for Code Connect, one per mapped variant set. Write them to the gitignored `.env` as `FIGMA_URL_QBDS_*` so `figma:parse` can run; never to a tracked file
   - name: api_approved
     required: false
     description: 'true once a human approved the API proposal from phase 1. Default: false'
@@ -42,11 +42,11 @@ Runs [create-qbds-component](../skills/create-qbds-component/SKILL.md). That ski
 - Interactive run: show the artifact and wait for a yes.
 - Unattended run: post the artifact as a comment on the issue or PR thread (do not commit it), then **stop**. Do not build. The requester re-runs with `api_approved: true`, or replies with edits.
 
-## Phase 2 — Build (only with `api_approved: true`)
+**Re-run check.** With `api_approved: true`, find the proposal comment the requester approved and regenerate this run's proposal. If they differ (exports, props, demo plan), or the approved comment cannot be found, post the diff and **stop**: the new proposal needs approval.
 
-Follow the skill steps in order: `build`, `demo`, `tests`, `code_connect`, `publish`. Do not pause between them.
+## Phase 2 — Build (only with an approved, matching proposal)
 
-If the work is large, split it into stacked PRs in this order: component, demo, tests, Code Connect. Each PR passes the gate on its own.
+Follow the skill steps in order: `build`, `demo`, `tests`, `code_connect`, `publish`. Do not pause between them. One PR containing every deliverable below. If it is too large for one PR, stop and ask.
 
 ## Deliverables
 

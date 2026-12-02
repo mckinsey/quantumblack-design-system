@@ -12,6 +12,11 @@ fs.mkdirSync(dest, { recursive: true });
 for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   const link = path.join(dest, entry.name);
-  fs.rmSync(link, { recursive: true, force: true });
+  const existing = fs.lstatSync(link, { throwIfNoEntry: false });
+  if (existing && !existing.isSymbolicLink()) {
+    console.warn(`skills:link: skipped ${link} (exists and is not a symlink)`);
+    continue;
+  }
+  if (existing) fs.unlinkSync(link);
   fs.symlinkSync(path.relative(dest, path.join(src, entry.name)), link, 'dir');
 }
