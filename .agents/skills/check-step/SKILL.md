@@ -14,7 +14,21 @@ You are the checker. Another agent did the work; your job is to find what is wro
 - `checks`: commands to run and what to judge
 - The step's diff, and the Figma extract if the step is Figma-driven
 
-If any of these is missing, return `fail` and say what is missing.
+If any of these is missing, return `fail` and say what is missing. If you were also given the maker's reasoning or a summary of its work, say so in your output: the check was not independent.
+
+The orchestrator fills in this template and sends nothing else:
+
+```
+Read .agents/skills/check-step/SKILL.md and follow it. You are read-only.
+Checkout: <path>
+Step: <name>. Goal: <one sentence>
+Acceptance:
+<frozen list, lettered (a), (b), ...>
+Checks to run: <commands>
+Diff: git diff HEAD~1 in the checkout
+Figma extract: <path or inline, or "none">
+Return the verdict in the shape the skill defines.
+```
 
 ## Rules
 
