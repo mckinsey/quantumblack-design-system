@@ -15,7 +15,7 @@ Read the host app or product if one is named; don't guess. Then settle these, as
 | Which design system? Default QBDS                                                | `designSystem`                                      |
 | Must it match an existing look?                                                  | `context`                                           |
 | What is in, and what is out?                                                     | `scope`, `constraints`                              |
-| Real data or dummy data?                                                         | `scope` / `assumptions`                             |
+| Real data or dummy data? If the brief names an API, does it actually work?       | `scope` / `assumptions` / `constraints`             |
 | How will we know it's done?                                                      | `success`                                           |
 
 ## Ask or assume
@@ -24,6 +24,17 @@ Read the host app or product if one is named; don't guess. Then settle these, as
 - **Assume** everything else, and list it under `assumptions` so the user can correct it.
 - Every question is a full sentence a non-technical reader can answer, with what changes if they pick A or B. No tags like `"stack"` or `"q1"`.
 - Loop until every answer is moved into the fields and `openQuestions` is `[]`.
+
+## Check the data source
+
+If the brief names an API or data file, **call it before confirming** — a spec can be out of date. Check the response body, not just the status: a dead service can return `200` with an HTML error page under a JSON `content-type`, so `res.ok` passes and `res.json()` throws.
+
+If it is unreachable, or you can't learn the response shape from the brief:
+
+1. Look for the shape elsewhere (the brief's repo, sample files, other docs) and say where it came from.
+2. Ask the user, as one question in the batch: use typed sample data only, or live with sample data as the fallback. Say what changes with each.
+3. Record the answer in `assumptions`. For a live-with-fallback choice, add `constraints`: a typed client, a normalising layer, a visible "sample data" notice when the fallback is active, and fixtures small and deterministic enough to test against.
+4. Write field names you had to guess under `assumptions` so they are checked once the real API is up.
 
 ## Fields
 

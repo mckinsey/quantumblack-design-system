@@ -90,7 +90,6 @@ Path("tsconfig.json").write_text(json.dumps({
         {"path": "./tsconfig.node.json"},
     ],
     "compilerOptions": {
-        "baseUrl": ".",
         "paths": {"@/*": ["./src/*"]},
     },
 }, indent=2) + "\n")
@@ -100,7 +99,7 @@ t = app.read_text()
 if '"paths"' not in t:
     t = t.replace(
         '"jsx": "react-jsx",',
-        '"jsx": "react-jsx",\n    "baseUrl": ".",\n    "paths": { "@/*": ["./src/*"] },\n    "ignoreDeprecations": "6.0",',
+        '"jsx": "react-jsx",\n    "paths": { "@/*": ["./src/*"] },',
     )
     app.write_text(t)
 
