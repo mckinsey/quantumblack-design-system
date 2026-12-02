@@ -44,7 +44,7 @@ gate: npm run verify
 
 ## Keep workflows thin
 
-A workflow owns only inputs, preconditions, approval handling and PR metadata. Steps, deliverables and stop conditions belong to the skill; completeness checks belong to scripts (`npm run check:component`); the common gate is `npm run verify`. Link, do not restate.
+A workflow owns only inputs, preconditions, approval handling and PR metadata. Steps, deliverables and stop conditions belong to the skill; completeness review is part of the skill's exit gate; the common gate is `npm run verify`. Link, do not restate.
 
 ## Approval points (shared rule)
 

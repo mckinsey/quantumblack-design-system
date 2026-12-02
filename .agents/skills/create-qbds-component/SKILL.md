@@ -20,14 +20,24 @@ The only approval point is **api_gate** (step 3): stop there and wait for confir
 
 ## api_gate
 
-Before `build`: output export list (one-line purpose each) + demo plan (`examples[]` names and what each proves). Stop if exports exceed shadcn baseline + QBDS axes from the alignment table, or if the demo plan splits axis values or `show*` toggles into separate examples. Trim per [composition.md](../../../docs/qbds-react-components/composition.md) and [demos.md](../../../docs/qbds-react-components/demos.md).
+Before `build`: output export list (one-line purpose each) + the full prop table (`Prop | Type | Default | Notes`, per [props.md](../../../docs/react-components/props.md)) + demo plan (`examples[]` names and what each proves). Stop if exports exceed shadcn baseline + QBDS axes from the alignment table, or if the demo plan splits axis values or `show*` toggles into separate examples. Trim per [composition.md](../../../docs/qbds-react-components/composition.md) and [demos.md](../../../docs/qbds-react-components/demos.md).
 
 ## exit_gate
 
 ```bash
-npm run verify && npm run check:component -- <name> && npm run figma:parse
+npm run verify && npm run figma:parse
 ```
 
-`verify` = lint, typecheck, unit tests, registry build. `check:component` fails if any required file or registry entry is missing. Fix until all three pass. Triage individually when `&&` hides failures. `npm run prettier:fix` for format. Prop surface change → return to `api`, re-show prop list, continue forward.
+`verify` = lint, typecheck, unit tests, registry build. Fix until both pass.
+
+**Completeness review.** Before finishing, check the diff yourself and confirm each exists and is wired up; fix or report any gap:
+
+- `src/components/ui/<name>.tsx`
+- Demo `src/app/demo/[name]/ui/<name>.tsx`, imported in `src/app/demo/[name]/index.tsx`
+- `src/tests/<name>.test.tsx`
+- `registry.json` `registry:ui` entry listing the ui file
+- `code-connect/<name>*.figma.ts` template(s), never `.figma.tsx`, with `FIGMA_URL_QBDS_*` placeholders in `.env.example`
+- `docs/changelog/` entry only if existing consumers must change something
+  Triage individually when `&&` hides failures. `npm run prettier:fix` for format. Prop surface change → return to `api`, re-show prop list, continue forward.
 
 Ask before continuing when: Figma axis has no sensible React expression, sibling contradicts shadcn naming, export list exceeds closest shadcn sibling without Figma reason, or a new token is needed.

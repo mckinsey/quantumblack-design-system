@@ -19,12 +19,12 @@ needs: [figma]
 approval: api_gate
 branch: feat/<name>
 pr_title: 'feat(<name>): add <name> component'
-gate: npm run verify && npm run check:component -- <name> && npm run figma:parse
+gate: npm run verify && npm run figma:parse
 ---
 
 # add-component
 
-Run [create-qbds-component](../skills/create-qbds-component/SKILL.md). The skill owns the steps, deliverables and stop conditions. The `gate` above is the exit gate; `check:component` lists anything missing.
+Run [create-qbds-component](../skills/create-qbds-component/SKILL.md). The skill owns the steps, deliverables and stop conditions. The `gate` above plus the skill's completeness review is the exit gate.
 
 ## Preconditions
 
