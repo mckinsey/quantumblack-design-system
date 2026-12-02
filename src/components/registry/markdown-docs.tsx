@@ -89,12 +89,27 @@ const components: Components = {
     </ol>
   ),
   li: ({ children }) => <li>{children}</li>,
+  h2: ({ children }) => (
+    <h2 className="headings-h3-semibold text-fg-primary mt-8 mb-3">
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => (
+    <h3 className="paragraph-regular-emphasised-600 text-fg-primary mt-6 mb-2">
+      {children}
+    </h3>
+  ),
   strong: ({ children }) => (
     <strong className="paragraph-regular-emphasised-600 text-fg-primary">
       {children}
     </strong>
   ),
 };
+
+/** Renders markdown as a flat article, without splitting into Sections. */
+export function MarkdownContent({ content }: MarkdownDocsProps) {
+  return <ReactMarkdown components={components}>{content}</ReactMarkdown>;
+}
 
 /**
  * Renders component docs from markdown.

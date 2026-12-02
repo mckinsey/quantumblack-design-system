@@ -14,6 +14,12 @@ const ComponentsPage = lazy(
 const InstallationPage = lazy(
   () => import('./app/(registry)/docs/installation/page'),
 );
+const ChangelogPage = lazy(
+  () => import('./app/(registry)/docs/changelog/page'),
+);
+const ChangelogEntryPage = lazy(
+  () => import('./app/(registry)/docs/changelog/[slug]/page'),
+);
 const TokensPage = lazy(() => import('./app/(registry)/docs/tokens/page'));
 const IntroductionPage = lazy(() => import('./app/(registry)/docs/page'));
 const RegistryItemPage = lazy(
@@ -55,6 +61,8 @@ export const router = createBrowserRouter(
         { path: 'components', element: <ComponentsPage /> },
         { path: 'tokens', element: <TokensPage /> },
         { path: 'installation', element: <InstallationPage /> },
+        { path: 'changelog', element: <ChangelogPage /> },
+        { path: 'changelog/:slug', element: <ChangelogEntryPage /> },
         { path: 'registry/:name', element: <RegistryItemPage /> },
       ],
     },
