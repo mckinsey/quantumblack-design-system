@@ -22,7 +22,13 @@ The only approval point is **api_gate** (step 3): stop there and wait for confir
 
 ## api_gate
 
-Before `build`: output export list (one-line purpose each) + the full prop table (`Prop | Type | Default | Notes`, per [props.md](../../../docs/react-components/props.md)) + demo plan (`examples[]` names and what each proves). Stop if exports exceed shadcn baseline + QBDS axes from the alignment table, or if the demo plan splits axis values or `show*` toggles into separate examples. Trim per [composition.md](../../../docs/qbds-react-components/composition.md) and [demos.md](../../../docs/qbds-react-components/demos.md).
+Before `build`, output the API in two parts, then the demo plan:
+
+1. **Composition** ([composition.md](../../../docs/qbds-react-components/composition.md)): the part list. One row per part: `Part | Purpose | Source | Why`. `Source` is `shadcn` (part exists in the closest shadcn component) or `extra`; every `extra` part needs a `Why` that passes the "adding a part" test.
+2. **Props** ([props.md](../../../docs/qbds-react-components/props.md)): one table per part: `Prop | Type | Default | Source | Why`. `Source` is `shadcn` or `extra`; every `extra` prop needs a `Why` that passes the "adding a prop" test. A prop a `className` could cover is dropped, not justified.
+3. **Demo plan**: `examples[]` names and what each proves.
+
+Stop if an extra part or prop has no `Why`, if exports exceed the shadcn baseline plus the QBDS axes from the alignment table, or if the demo plan splits axis values or `show*` toggles into separate examples. Trim per [demos.md](../../../docs/qbds-react-components/demos.md).
 
 ## exit_gate
 
