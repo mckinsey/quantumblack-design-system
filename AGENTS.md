@@ -48,6 +48,22 @@ Registry: `npx shadcn add icon` ships `icon.tsx` and appends the Google Fonts `@
 
 **Tests (`src/tests/icon-shell.test.tsx`):** functional only — demos render, `data-slot`, children, prop combos don't crash. Do not assert Tailwind classes, opacity tokens, or `cva` output.
 
+## What are you doing?
+
+Find the task, open the file, follow it. A workflow (`.agents/workflows/`) is the entry point when one exists; it names the skill and the inputs. Otherwise go straight to the skill. Skills live in `.agents/skills/` and are symlinked into `.claude/skills/` by `npm install`.
+
+| Task                                          | Start with                                                                             |
+| --------------------------------------------- | -------------------------------------------------------------------------------------- |
+| New component from Figma (no `ui/<name>.tsx`) | [add-component](.agents/workflows/add-component.md)                                    |
+| Update an existing component to match Figma   | [figma-parity](.agents/skills/figma-parity/SKILL.md)                                   |
+| Figma Code Connect mapping only               | [code-connect](.agents/skills/code-connect/SKILL.md)                                   |
+| Designers changed Figma variables             | [figma-token-sync](.agents/skills/figma-token-sync/SKILL.md)                           |
+| Build an app or page that consumes QBDS       | [qb-frontend-react](.agents/skills/qb-frontend-react/SKILL.md)                         |
+| Read any Figma link                           | [figma-extract](.agents/skills/figma-extract/SKILL.md)                                 |
+| Anything else (bug fix, demo, test, docs, CI) | This file and [CONTRIBUTING.md](CONTRIBUTING.md); PR title per `docs/PULL_REQUESTS.md` |
+
+Workflow format and rules: [.agents/workflows/README.md](.agents/workflows/README.md).
+
 ## Figma
 
 Whenever reading a Figma link, use the [figma-extract](.agents/skills/figma-extract/SKILL.md) skill to extract component info (link inventory, properties, structure).
