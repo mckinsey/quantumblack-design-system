@@ -52,19 +52,20 @@ Registry: `npx shadcn add icon` ships `icon.tsx` and appends the Google Fonts `@
 
 Find the task, open the skill, follow it. Skills live in `.agents/skills/` and are linked into `.claude/skills/` by `npm install` (symlinks; junctions on Windows, no admin rights or Developer Mode needed). If linking fails, install still succeeds with a warning, and skills remain usable by path.
 
-| Task                                          | Start with                                                                             |
-| --------------------------------------------- | -------------------------------------------------------------------------------------- |
-| New component from Figma (no `ui/<name>.tsx`) | [create-qbds-component](.agents/skills/create-qbds-component/SKILL.md)                 |
-| Update an existing component to match Figma   | [figma-parity](.agents/skills/figma-parity/SKILL.md)                                   |
-| Figma Code Connect mapping only               | [code-connect](.agents/skills/code-connect/SKILL.md)                                   |
-| Designers changed Figma variables             | [figma-token-sync](.agents/skills/figma-token-sync/SKILL.md)                           |
-| Build an app or page that consumes QBDS       | [qb-frontend-react](.agents/skills/qb-frontend-react/SKILL.md)                         |
-| Read any Figma link                           | [figma-extract](.agents/skills/figma-extract/SKILL.md)                                 |
-| Anything else (bug fix, demo, test, docs, CI) | This file and [CONTRIBUTING.md](CONTRIBUTING.md); PR title per `docs/PULL_REQUESTS.md` |
+| Task                                              | Start with                                                                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Any multi-step or remote task, unsure which skill | [run-task](.agents/skills/run-task/SKILL.md): picks the skills below, plans, and has [check-step](.agents/skills/check-step/SKILL.md) verify each step |
+| New component from Figma (no `ui/<name>.tsx`)     | [create-qbds-component](.agents/skills/create-qbds-component/SKILL.md)                                                                                 |
+| Update an existing component to match Figma       | [figma-parity](.agents/skills/figma-parity/SKILL.md)                                                                                                   |
+| Figma Code Connect mapping only                   | [code-connect](.agents/skills/code-connect/SKILL.md)                                                                                                   |
+| Designers changed Figma variables                 | [figma-token-sync](.agents/skills/figma-token-sync/SKILL.md)                                                                                           |
+| Build an app or page that consumes QBDS           | [qb-frontend-react](.agents/skills/qb-frontend-react/SKILL.md)                                                                                         |
+| Read any Figma link                               | [figma-extract](.agents/skills/figma-extract/SKILL.md)                                                                                                 |
+| Anything else (bug fix, demo, test, docs, CI)     | This file and [CONTRIBUTING.md](CONTRIBUTING.md); PR title per `docs/PULL_REQUESTS.md`                                                                 |
 
 ## Remote and unattended runs
 
-When a task comes from an issue or a cloud agent and no human is attached:
+When a task comes from an issue or a cloud agent and no human is attached, run it with [run-task](.agents/skills/run-task/SKILL.md) and follow these rules:
 
 - Take inputs (Figma URL, component name) from the request. If one is missing, ask and stop.
 - Start from fresh `origin/main`. One PR per task, opened as a **draft**.
