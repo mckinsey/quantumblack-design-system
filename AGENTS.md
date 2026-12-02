@@ -66,7 +66,7 @@ Find the task, open the skill, follow it. Skills live in `.agents/skills/` and a
 
 When a task comes from an issue or a cloud agent and no human is attached:
 
-- Take inputs (Figma URL, component name) from the request. If one is missing, ask and stop.
+- Take the inputs the chosen task or skill needs from the request (for example a Figma URL and component name for a new component; a bug fix needs neither). If a required input is missing, ask and stop.
 - Start from fresh `origin/main`. One PR per task, opened as a **draft**.
 - Skills that need Figma access (`figma-extract` and everything built on it) stop and report when the Figma MCP is unavailable. Do not build from memory.
 - A skill's approval gate (for `create-qbds-component`, `api_gate`): post the artifact as a comment on the issue or PR, do not commit it, and **stop**. On a re-run, compare with the approved comment and stop again if it differs or cannot be found.
