@@ -27,6 +27,8 @@
     "test:registry-install": "tsx scripts/registry-install-smoke.ts",
     "test": "concurrently --kill-others-on-fail \"npm run test:unit\" \"npm run typecheck\" \"npm run build\" \"npm run lint\"",
     "typecheck": "tsc --noEmit",
+    "verify": "npm run lint && npm run typecheck && npm run test:unit && npm run registry:build",
+    "check:component": "tsx scripts/check-component.ts",
     "lint": "concurrently --kill-others-on-fail -n eslint,prettier \"npm run lint:eslint\" \"npm run prettier\"",
     "lint:eslint": "eslint . --cache --cache-location .eslintcache",
     "prettier": "prettier . --check --cache --cache-location .prettiercache",

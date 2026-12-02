@@ -25,9 +25,10 @@ inputs:
     required: true
     description: ...
 needs: [figma]
+approval: api_gate
 branch: feat/<name>
 pr_title: 'feat(<name>): ...'
-gate: npm run lint && npm run typecheck && npm run test:unit && npm run registry:build
+gate: npm run verify
 ---
 ```
 
@@ -36,16 +37,21 @@ gate: npm run lint && npm run typecheck && npm run test:unit && npm run registry
 | `skill`    | Skill under `.agents/skills/` that does the work. Always named explicitly; do not rely on auto-trigger |
 | `inputs`   | What the requester must supply. Stop and ask if a required one is missing                              |
 | `needs`    | Capabilities the runner must have. `figma` = Figma MCP access. Without it, stop and say so             |
+| `approval` | Skill gate that needs human approval, if any                                                           |
 | `branch`   | Branch name pattern                                                                                    |
 | `pr_title` | Title pattern. Format rules: [docs/PULL_REQUESTS.md](../../docs/PULL_REQUESTS.md)                      |
 | `gate`     | Commands that must pass before the PR is opened                                                        |
 
-## Body sections (every workflow)
+## Keep workflows thin
 
-1. **Phases** — ordered steps. Mark where a human approves.
-2. **Unattended runs** — what to do at an approval point when nobody is attached: post the artifact, stop, wait. Never skip an approval.
-3. **Deliverables** — the files the PR must contain.
-4. **Stop and ask** — conditions that end the run with a question instead of a guess.
+A workflow owns only inputs, preconditions, approval handling and PR metadata. Steps, deliverables and stop conditions belong to the skill; completeness checks belong to scripts (`npm run check:component`); the common gate is `npm run verify`. Link, do not restate.
+
+## Approval points (shared rule)
+
+`approval` names the skill gate where a human must say yes. At that gate:
+
+- Interactive: show the artifact and wait.
+- Unattended: post the artifact as a comment on the issue or PR thread (do not commit it), then stop. Never skip an approval.
 
 ## Rules for all workflows
 

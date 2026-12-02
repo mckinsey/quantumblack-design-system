@@ -5,8 +5,8 @@ description: End-to-end QBDS skill — spec through registry for a new component
 
 # Workflow
 
-Execute the following steps strictly in order. Do not start Step 2 until Step 1 is fully completed and verified.
-After each step, pause, show the output to the user, and wait for confirmation before continuing.
+Execute the following steps strictly in order. Do not start a step until the previous one is complete and verified.
+The only approval point is **api_gate** (step 3): stop there and wait for confirmation. Other steps run without pausing; show a short summary after each.
 
 1. Run [figma-extract](../figma-extract/SKILL.md) skill and use the output for the next step.
 2. [reference](../../../docs/qbds-react-components/reference.md)
@@ -25,9 +25,9 @@ Before `build`: output export list (one-line purpose each) + demo plan (`example
 ## exit_gate
 
 ```bash
-npm run lint && npm run typecheck && npm run test:unit && npm run registry:build && npm run figma:parse
+npm run verify && npm run check:component -- <name> && npm run figma:parse
 ```
 
-Fix until all five pass. Triage individually when `&&` hides failures. `npm run prettier:fix` for format. Prop surface change → return to `api`, re-show prop list, continue forward.
+`verify` = lint, typecheck, unit tests, registry build. `check:component` fails if any required file or registry entry is missing. Fix until all three pass. Triage individually when `&&` hides failures. `npm run prettier:fix` for format. Prop surface change → return to `api`, re-show prop list, continue forward.
 
 Ask before continuing when: Figma axis has no sensible React expression, sibling contradicts shadcn naming, export list exceeds closest shadcn sibling without Figma reason, or a new token is needed.
