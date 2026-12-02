@@ -50,11 +50,11 @@ Registry: `npx shadcn add icon` ships `icon.tsx` and appends the Google Fonts `@
 
 ## What are you doing?
 
-Find the task, open the file, follow it. A workflow (`.agents/workflows/`) is the entry point when one exists; it names the skill and the inputs. Otherwise go straight to the skill. Skills live in `.agents/skills/` and are symlinked into `.claude/skills/` by `npm install`.
+Find the task, open the skill, follow it. Skills live in `.agents/skills/` and are linked into `.claude/skills/` by `npm install` (symlinks; junctions on Windows, no admin rights or Developer Mode needed). If linking fails, install still succeeds with a warning, and skills remain usable by path.
 
 | Task                                          | Start with                                                                             |
 | --------------------------------------------- | -------------------------------------------------------------------------------------- |
-| New component from Figma (no `ui/<name>.tsx`) | [add-component](.agents/workflows/add-component.md)                                    |
+| New component from Figma (no `ui/<name>.tsx`) | [create-qbds-component](.agents/skills/create-qbds-component/SKILL.md)                 |
 | Update an existing component to match Figma   | [figma-parity](.agents/skills/figma-parity/SKILL.md)                                   |
 | Figma Code Connect mapping only               | [code-connect](.agents/skills/code-connect/SKILL.md)                                   |
 | Designers changed Figma variables             | [figma-token-sync](.agents/skills/figma-token-sync/SKILL.md)                           |
@@ -62,7 +62,17 @@ Find the task, open the file, follow it. A workflow (`.agents/workflows/`) is th
 | Read any Figma link                           | [figma-extract](.agents/skills/figma-extract/SKILL.md)                                 |
 | Anything else (bug fix, demo, test, docs, CI) | This file and [CONTRIBUTING.md](CONTRIBUTING.md); PR title per `docs/PULL_REQUESTS.md` |
 
-Workflow format and rules: [.agents/workflows/README.md](.agents/workflows/README.md).
+## Remote and unattended runs
+
+When a task comes from an issue or a cloud agent and no human is attached:
+
+- Take inputs (Figma URL, component name) from the request. If one is missing, ask and stop.
+- Start from fresh `origin/main`. One PR per task, opened as a **draft**.
+- Skills that need Figma access (`figma-extract` and everything built on it) stop and report when the Figma MCP is unavailable. Do not build from memory.
+- A skill's approval gate (for `create-qbds-component`, `api_gate`): post the artifact as a comment on the issue or PR, do not commit it, and **stop**. On a re-run, compare with the approved comment and stop again if it differs or cannot be found.
+- Never commit Figma URLs; they go in the gitignored `.env`. Name the `FIGMA_URL_*` variables a maintainer must set in the PR body.
+- Never invent tokens, props or Figma values. Missing data is a question.
+- Before opening the PR: `npm run verify`, plus any skill-specific check (for example `npm run figma:parse`).
 
 ## Figma
 

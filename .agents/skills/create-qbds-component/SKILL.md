@@ -6,7 +6,9 @@ description: End-to-end QBDS skill — spec through registry for a new component
 # Workflow
 
 Execute the following steps strictly in order. Do not start a step until the previous one is complete and verified.
-The only approval point is **api_gate** (step 3): stop there and wait for confirmation. Other steps run without pausing; show a short summary after each.
+The only approval point is **api_gate** (step 3): stop there and wait for confirmation. Other steps run without pausing; show a short summary after each. Unattended runs: see [AGENTS.md — Remote and unattended runs](../../../AGENTS.md#remote-and-unattended-runs).
+
+**Inputs:** Figma URL of the component set (with `node-id`) and a kebab-case component name. If `src/components/ui/<name>.tsx` already exists, stop and use [figma-parity](../figma-parity/SKILL.md). PR title: `feat(<name>): add <name> component`.
 
 1. Run [figma-extract](../figma-extract/SKILL.md) skill and use the output for the next step.
 2. [reference](../../../docs/qbds-react-components/reference.md)
