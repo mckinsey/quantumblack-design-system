@@ -17,18 +17,6 @@
       ]
     },
     {
-      "name": "use-close-on-activity-hide",
-      "type": "registry:hook",
-      "title": "useCloseOnActivityHide",
-      "description": "Closes overlays (popover, menu, sheet, dialog, tooltip) when React Activity hides the subtree that holds them.",
-      "files": [
-        {
-          "path": "src/hooks/use-close-on-activity-hide.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -308,8 +296,7 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/button.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/button.json"
       ],
       "files": [
         {
@@ -353,8 +340,7 @@
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/button.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/icon-shell.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/icon-shell.json"
       ],
       "files": [
         {
@@ -581,8 +567,7 @@
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
-        "__REGISTRY_URL__/r/utils.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/utils.json"
       ],
       "files": [
         {
@@ -672,8 +657,7 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/button.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/button.json"
       ],
       "files": [
         {
@@ -917,7 +901,8 @@
           "type": "registry:file",
           "target": "styles/globals.css"
         }
-      ]
+      ],
+      "dependencies": ["react@^19.3.0", "react-dom@^19.3.0"]
     },
     {
       "name": "tooltip",
@@ -927,8 +912,7 @@
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
-        "__REGISTRY_URL__/r/utils.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/utils.json"
       ],
       "files": [
         {
