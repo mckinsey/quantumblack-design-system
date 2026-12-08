@@ -122,6 +122,14 @@ const visibleText = (text: string) => {
   return true;
 };
 
+const backdropVisible = () =>
+  [...document.querySelectorAll('[data-slot$="-overlay"]')].some(el => {
+    for (let n: Element | null = el; n; n = n.parentElement) {
+      if (getComputedStyle(n).display === 'none') return false;
+    }
+    return true;
+  });
+
 describe.each(Object.entries(overlays))(
   '%s inside <Activity>',
   (_, { content, node }) => {
@@ -141,6 +149,7 @@ describe.each(Object.entries(overlays))(
       });
 
       expect(visibleText(content)).toBe(false);
+      expect(backdropVisible()).toBe(false);
     });
 
     it('is closed when the Activity is shown again', async () => {
@@ -156,6 +165,7 @@ describe.each(Object.entries(overlays))(
         await new Promise(r => setTimeout(r, 50));
       });
       expect(visibleText(content)).toBe(false);
+      expect(backdropVisible()).toBe(false);
     });
 
     it('stays open across re-renders and StrictMode double attach', async () => {

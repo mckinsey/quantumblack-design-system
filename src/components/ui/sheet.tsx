@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import {
   ActivityHideProvider,
+  useBackdropActivityRef,
   useOverlayActionsRef,
   usePopupActivityRef,
 } from '@/hooks/use-close-on-activity-hide';
@@ -37,10 +38,16 @@ function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
-function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
+function SheetOverlay({
+  className,
+  ref,
+  ...props
+}: SheetPrimitive.Backdrop.Props) {
+  const backdropRef = useBackdropActivityRef<HTMLDivElement>(ref);
   return (
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
+      ref={backdropRef}
       className={cn(
         'fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 supports-backdrop-filter:backdrop-blur-xs',
         'data-ending-style:opacity-0 data-starting-style:opacity-0',

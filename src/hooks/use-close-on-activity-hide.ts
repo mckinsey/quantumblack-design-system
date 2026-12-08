@@ -109,4 +109,57 @@ function usePopupActivityRef<T extends HTMLElement>(userRef?: React.Ref<T>) {
   );
 }
 
-export { ActivityHideProvider, useOverlayActionsRef, usePopupActivityRef };
+/**
+ * For a backdrop rendered beside the popup (Dialog, Sheet). It only hides
+ * itself while the subtree is hidden; the popup closes the root, which
+ * unmounts the backdrop.
+ */
+function useBackdropActivityRef<T extends HTMLElement>(userRef?: React.Ref<T>) {
+  const currentRef = React.useRef<T | null>(null);
+
+  return React.useCallback(
+    (node: T | null) => {
+      let release: void | (() => void);
+      if (typeof userRef === 'function') {
+        release = userRef(node) as void | (() => void);
+      } else if (userRef) {
+        (userRef as React.RefObject<T | null>).current = node;
+      }
+
+      const onDetach = (detached: T) => {
+        if (currentRef.current === detached) currentRef.current = null;
+        delete detached.dataset.qbdsAttached;
+        queueMicrotask(() => {
+          if (!detached.isConnected) return;
+          if (detached.dataset.qbdsAttached === 'true') return;
+          detached.style.setProperty('display', 'none', 'important');
+          detached.dataset.hiddenWithBody = '';
+        });
+      };
+
+      if (!node) {
+        const prev = currentRef.current;
+        if (prev) onDetach(prev);
+        return;
+      }
+
+      currentRef.current = node;
+      node.dataset.qbdsAttached = 'true';
+
+      return () => {
+        if (typeof release === 'function') release();
+        else if (typeof userRef === 'function') userRef(null);
+        else if (userRef) (userRef as React.RefObject<T | null>).current = null;
+        onDetach(node);
+      };
+    },
+    [userRef],
+  );
+}
+
+export {
+  ActivityHideProvider,
+  useBackdropActivityRef,
+  useOverlayActionsRef,
+  usePopupActivityRef,
+};
