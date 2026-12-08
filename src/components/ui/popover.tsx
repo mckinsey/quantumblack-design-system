@@ -3,24 +3,10 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
-import {
-  ActivityHideProvider,
-  useOverlayActionsRef,
-  usePopupActivityRef,
-} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  const actionsRef = useOverlayActionsRef(props.actionsRef);
-  return (
-    <ActivityHideProvider value={actionsRef}>
-      <PopoverPrimitive.Root
-        data-slot="popover"
-        {...props}
-        actionsRef={actionsRef}
-      />
-    </ActivityHideProvider>
-  );
+  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
 function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
@@ -34,14 +20,12 @@ function PopoverContent({
   side = 'bottom',
   sideOffset = 4,
   anchor,
-  ref,
   ...props
 }: PopoverPrimitive.Popup.Props &
   Pick<
     PopoverPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
   >) {
-  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
@@ -53,7 +37,6 @@ function PopoverContent({
         className="isolate z-50">
         <PopoverPrimitive.Popup
           data-slot="popover-content"
-          ref={popupRef}
           className={cn(
             'bg-surface-primary text-fg-primary border-stroke-secondary shadow-elevation-1 z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 border p-4 outline-hidden duration-100',
             'data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95',

@@ -5,11 +5,6 @@ import * as React from 'react';
 
 import { Icon } from '@/components/ui/icon';
 import { IconShell } from '@/components/ui/icon-shell';
-import {
-  ActivityHideProvider,
-  useOverlayActionsRef,
-  usePopupActivityRef,
-} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 type DropdownMenuSize = 'default' | 'lg';
@@ -42,16 +37,7 @@ function CheckboxItemMark() {
 }
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
-  const actionsRef = useOverlayActionsRef(props.actionsRef);
-  return (
-    <ActivityHideProvider value={actionsRef}>
-      <MenuPrimitive.Root
-        data-slot="dropdown-menu"
-        {...props}
-        actionsRef={actionsRef}
-      />
-    </ActivityHideProvider>
-  );
+  return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
 }
 
 function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
@@ -69,7 +55,6 @@ function DropdownMenuContent({
   sideOffset = 4,
   className,
   size = 'default',
-  ref,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
@@ -78,7 +63,6 @@ function DropdownMenuContent({
   > & {
     size?: DropdownMenuSize;
   }) {
-  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   return (
     <DropdownMenuSizeContext.Provider value={size}>
       <MenuPrimitive.Portal>
@@ -90,7 +74,6 @@ function DropdownMenuContent({
           sideOffset={sideOffset}>
           <MenuPrimitive.Popup
             data-slot="dropdown-menu-content"
-            ref={popupRef}
             data-size={size}
             className={cn(popupMotion, 'p-2', className)}
             {...props}

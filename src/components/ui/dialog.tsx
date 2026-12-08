@@ -6,12 +6,6 @@ import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
-import {
-  ActivityHideProvider,
-  useBackdropActivityRef,
-  useOverlayActionsRef,
-  usePopupActivityRef,
-} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 export type DialogSize = 'xs' | 'sm' | 'default' | 'lg';
@@ -49,16 +43,7 @@ const dialogDescriptionPb =
   'group-data-[size=xs]/dialog:pb-4 group-data-[size=sm]/dialog:pb-6 group-data-[size=default]/dialog:pb-6 group-data-[size=lg]/dialog:pb-6';
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  const actionsRef = useOverlayActionsRef(props.actionsRef);
-  return (
-    <ActivityHideProvider value={actionsRef}>
-      <DialogPrimitive.Root
-        data-slot="dialog"
-        {...props}
-        actionsRef={actionsRef}
-      />
-    </ActivityHideProvider>
-  );
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
@@ -75,14 +60,11 @@ function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
 
 function DialogOverlay({
   className,
-  ref,
   ...props
 }: DialogPrimitive.Backdrop.Props) {
-  const backdropRef = useBackdropActivityRef<HTMLDivElement>(ref);
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
-      ref={backdropRef}
       className={cn(
         'fixed inset-0 z-50 bg-black/50',
         'data-open:animate-in data-open:fade-in-0',
@@ -109,16 +91,13 @@ function DialogContent({
   children,
   size = 'default',
   showCloseButton = false,
-  ref,
   ...props
 }: DialogContentProps) {
-  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
-        ref={popupRef}
         data-size={size}
         className={cn(dialogContentVariants({ size }), className)}
         {...props}>
