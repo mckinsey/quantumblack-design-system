@@ -1,4 +1,5 @@
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Activity, StrictMode, createRef, useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -122,17 +123,16 @@ const visibleText = (text: string) => {
   return true;
 };
 
-const backdropVisible = () =>
-  [...document.querySelectorAll('[data-slot$="-overlay"]')].some(el => {
-    for (let n: Element | null = el; n; n = n.parentElement) {
-      if (getComputedStyle(n).display === 'none') return false;
-    }
-    return true;
-  });
+// Backdrops sit in a portal wrapper that is already hidden in jsdom, so check
+// that the backdrop node itself was hidden by the hook.
+const backdropsHiddenByHook = () =>
+  [...document.querySelectorAll<HTMLElement>('[data-slot$="-overlay"]')].every(
+    el => el.style.display === 'none',
+  );
 
 describe.each(Object.entries(overlays))(
   '%s inside <Activity>',
-  (_, { content, node }) => {
+  (name, { content, node }) => {
     it('leaves nothing on screen when the Activity is hidden', async () => {
       render(
         <StrictMode>
@@ -149,10 +149,11 @@ describe.each(Object.entries(overlays))(
       });
 
       expect(visibleText(content)).toBe(false);
-      expect(backdropVisible()).toBe(false);
+      expect(backdropsHiddenByHook()).toBe(true);
     });
 
-    it('is closed when the Activity is shown again', async () => {
+    it('is closed when the Activity is shown again and can be reopened', async () => {
+      const user = userEvent.setup();
       render(<Harness>{node()}</Harness>);
       expect(await screen.findByText(content)).toBeTruthy();
       const toggle = () =>
@@ -161,11 +162,17 @@ describe.each(Object.entries(overlays))(
         });
       await toggle();
       await toggle();
-      await act(async () => {
-        await new Promise(r => setTimeout(r, 50));
-      });
-      expect(visibleText(content)).toBe(false);
-      expect(backdropVisible()).toBe(false);
+
+      // The root really closed: the popup and any backdrop are removed.
+      await waitFor(() => expect(screen.queryByText(content)).toBeNull());
+      expect(document.querySelector('[data-slot$="-overlay"]')).toBeNull();
+
+      // And it is usable again through its trigger.
+      const trigger = screen.getByText(/^(Open)$/);
+      if (name === 'tooltip') await user.hover(trigger);
+      else await user.click(trigger);
+      expect(await screen.findByText(content)).toBeTruthy();
+      expect(visibleText(content)).toBe(true);
     });
 
     it('stays open across re-renders and StrictMode double attach', async () => {
@@ -202,5 +209,27 @@ describe('actionsRef passthrough', () => {
     );
     expect(await screen.findByText('Popover content')).toBeTruthy();
     expect(typeof actionsRef.current?.close).toBe('function');
+  });
+});
+
+describe('controlled overlay that stays open', () => {
+  it('is visible again when the Activity is shown', async () => {
+    render(
+      <Harness>
+        <Popover open onOpenChange={() => {}}>
+          <PopoverTrigger>Open</PopoverTrigger>
+          <PopoverContent>Popover content</PopoverContent>
+        </Popover>
+      </Harness>,
+    );
+    expect(await screen.findByText('Popover content')).toBeTruthy();
+    const toggle = () =>
+      act(async () => {
+        screen.getByText('toggle panel').click();
+      });
+    await toggle();
+    expect(visibleText('Popover content')).toBe(false);
+    await toggle();
+    await waitFor(() => expect(visibleText('Popover content')).toBe(true));
   });
 });

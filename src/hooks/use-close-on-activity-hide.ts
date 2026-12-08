@@ -14,8 +14,10 @@ import * as React from 'react';
  * - The popup composes `usePopupActivityRef` onto its ref. When React detaches
  *   that ref but the node is still connected to the document, the subtree was
  *   hidden (a real unmount removes the node). The popup is hidden at once and
- *   `actionsRef.current.close()` closes the root. Base UI re-attaches its actions
- *   only when the subtree is shown again, so the close is repeated then.
+ *   `actionsRef.current.close()` closes the root. Base UI re-attaches its
+ *   actions only when the subtree is shown again, so the close is repeated then.
+ * - If the close is not accepted (a controlled root that stays open), the
+ *   popup is made visible again once the subtree is shown.
  */
 
 type OverlayActions = { close: () => void };
@@ -25,16 +27,51 @@ const ActivityHideContext = React.createContext<OverlayActionsRef | null>(null);
 
 const ActivityHideProvider = ActivityHideContext.Provider;
 
+/** Time to wait for a requested close to take effect before restoring. */
+const CLOSE_SETTLE_MS = 100;
+
+type SavedDisplay = { value: string; priority: string };
+const savedDisplay = new WeakMap<HTMLElement, SavedDisplay>();
+
+function hideNode(node: HTMLElement) {
+  if (node.dataset.hiddenWithBody === undefined) {
+    savedDisplay.set(node, {
+      value: node.style.getPropertyValue('display'),
+      priority: node.style.getPropertyPriority('display'),
+    });
+  }
+  node.style.setProperty('display', 'none', 'important');
+  node.dataset.hiddenWithBody = '';
+}
+
+function restoreNode(node: HTMLElement) {
+  const saved = savedDisplay.get(node);
+  if (saved?.value) {
+    node.style.setProperty('display', saved.value, saved.priority);
+  } else {
+    node.style.removeProperty('display');
+  }
+  savedDisplay.delete(node);
+  delete node.dataset.hiddenWithBody;
+}
+
+/** After a close was requested, undo the hiding if the node is still open. */
+function restoreIfStillOpen(node: HTMLElement) {
+  setTimeout(() => {
+    if (!node.isConnected) return;
+    if (node.dataset.hiddenWithBody === undefined) return;
+    if (node.hasAttribute('data-open')) restoreNode(node);
+  }, CLOSE_SETTLE_MS);
+}
+
 /**
  * Returns a ref for a root's `actionsRef` prop that also writes through to the
  * caller's own `actionsRef`, so consumers keep full access to Base UI's actions.
+ * It is recreated when the caller's ref changes, so Base UI re-populates it.
  */
 function useOverlayActionsRef<TActions extends OverlayActions>(
   userRef?: React.RefObject<TActions | null> | null,
 ): React.RefObject<TActions | null> {
-  const userRefRef = React.useRef(userRef);
-  userRefRef.current = userRef;
-
   return React.useMemo(() => {
     let current: TActions | null = null;
     return {
@@ -43,21 +80,26 @@ function useOverlayActionsRef<TActions extends OverlayActions>(
       },
       set current(value: TActions | null) {
         current = value;
-        if (userRefRef.current) userRefRef.current.current = value;
+        if (userRef) userRef.current = value;
       },
     };
-  }, []);
+  }, [userRef]);
 }
 
-/**
- * Ref callback for the popup node, composed with the caller's ref. Base UI may
- * merge refs and call them with `null` instead of using the cleanup form, so
- * both detach paths are handled.
- */
-function usePopupActivityRef<T extends HTMLElement>(userRef?: React.Ref<T>) {
-  const actionsRef = React.useContext(ActivityHideContext);
-  const actionsRefRef = React.useRef(actionsRef);
-  actionsRefRef.current = actionsRef;
+type DetachHandlers = {
+  /** Called once when a hide is detected. */
+  onHide?: () => void;
+  /** Called when the node re-attaches after having been hidden. */
+  onShow?: () => void;
+};
+
+/** Shared ref logic: composes the caller's ref and detects Activity hides. */
+function useActivityAwareRef<T extends HTMLElement>(
+  userRef: React.Ref<T> | undefined,
+  handlers: DetachHandlers,
+) {
+  const handlersRef = React.useRef(handlers);
+  handlersRef.current = handlers;
   const currentRef = React.useRef<T | null>(null);
 
   return React.useCallback(
@@ -77,12 +119,13 @@ function usePopupActivityRef<T extends HTMLElement>(userRef?: React.Ref<T>) {
           if (!detached.isConnected) return;
           // Re-attached (StrictMode double attach, re-render): still live.
           if (detached.dataset.qbdsAttached === 'true') return;
-          detached.style.setProperty('display', 'none', 'important');
-          detached.dataset.hiddenWithBody = '';
-          actionsRefRef.current?.current?.close();
+          hideNode(detached);
+          handlersRef.current.onHide?.();
         });
       };
 
+      // Base UI may merge refs and call them with `null` instead of using the
+      // cleanup form, so both detach paths are handled.
       if (!node) {
         const prev = currentRef.current;
         if (prev) onDetach(prev);
@@ -92,10 +135,12 @@ function usePopupActivityRef<T extends HTMLElement>(userRef?: React.Ref<T>) {
       currentRef.current = node;
       node.dataset.qbdsAttached = 'true';
       if (node.dataset.hiddenWithBody !== undefined) {
-        // Shown again after an Activity hide. Base UI's actions are re-attached
-        // only now (its effects were torn down while hidden), so close here.
-        // The node stays hidden until the close unmounts it.
-        queueMicrotask(() => actionsRefRef.current?.current?.close());
+        // Shown again after an Activity hide. The node stays hidden until the
+        // close unmounts it, or is restored if the close is not accepted.
+        queueMicrotask(() => {
+          handlersRef.current.onShow?.();
+          restoreIfStillOpen(node);
+        });
       }
 
       return () => {
@@ -109,52 +154,19 @@ function usePopupActivityRef<T extends HTMLElement>(userRef?: React.Ref<T>) {
   );
 }
 
+/** Ref callback for the popup node. Compose with the caller's ref. */
+function usePopupActivityRef<T extends HTMLElement>(userRef?: React.Ref<T>) {
+  const actionsRef = React.useContext(ActivityHideContext);
+  const close = () => actionsRef?.current?.close();
+  return useActivityAwareRef<T>(userRef, { onHide: close, onShow: close });
+}
+
 /**
- * For a backdrop rendered beside the popup (Dialog, Sheet). It only hides
- * itself while the subtree is hidden; the popup closes the root, which
- * unmounts the backdrop.
+ * For a backdrop rendered beside the popup (Dialog, Sheet). It hides itself
+ * with the popup; the popup closes the root, which unmounts the backdrop.
  */
 function useBackdropActivityRef<T extends HTMLElement>(userRef?: React.Ref<T>) {
-  const currentRef = React.useRef<T | null>(null);
-
-  return React.useCallback(
-    (node: T | null) => {
-      let release: void | (() => void);
-      if (typeof userRef === 'function') {
-        release = userRef(node) as void | (() => void);
-      } else if (userRef) {
-        (userRef as React.RefObject<T | null>).current = node;
-      }
-
-      const onDetach = (detached: T) => {
-        if (currentRef.current === detached) currentRef.current = null;
-        delete detached.dataset.qbdsAttached;
-        queueMicrotask(() => {
-          if (!detached.isConnected) return;
-          if (detached.dataset.qbdsAttached === 'true') return;
-          detached.style.setProperty('display', 'none', 'important');
-          detached.dataset.hiddenWithBody = '';
-        });
-      };
-
-      if (!node) {
-        const prev = currentRef.current;
-        if (prev) onDetach(prev);
-        return;
-      }
-
-      currentRef.current = node;
-      node.dataset.qbdsAttached = 'true';
-
-      return () => {
-        if (typeof release === 'function') release();
-        else if (typeof userRef === 'function') userRef(null);
-        else if (userRef) (userRef as React.RefObject<T | null>).current = null;
-        onDetach(node);
-      };
-    },
-    [userRef],
-  );
+  return useActivityAwareRef<T>(userRef, {});
 }
 
 export {
