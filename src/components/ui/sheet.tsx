@@ -5,10 +5,25 @@ import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import {
+  ActivityHideProvider,
+  useBackdropActivityRef,
+  useOverlayActionsRef,
+  usePopupActivityRef,
+} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
-  return <SheetPrimitive.Root data-slot="sheet" {...props} />;
+  const actionsRef = useOverlayActionsRef(props.actionsRef);
+  return (
+    <ActivityHideProvider value={actionsRef}>
+      <SheetPrimitive.Root
+        data-slot="sheet"
+        {...props}
+        actionsRef={actionsRef}
+      />
+    </ActivityHideProvider>
+  );
 }
 
 function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
@@ -23,10 +38,16 @@ function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
-function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
+function SheetOverlay({
+  className,
+  ref,
+  ...props
+}: SheetPrimitive.Backdrop.Props) {
+  const backdropRef = useBackdropActivityRef<HTMLDivElement>(ref);
   return (
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
+      ref={backdropRef}
       className={cn(
         'fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 supports-backdrop-filter:backdrop-blur-xs',
         'data-ending-style:opacity-0 data-starting-style:opacity-0',
@@ -42,16 +63,19 @@ function SheetContent({
   children,
   side = 'right',
   showCloseButton = true,
+  ref,
   ...props
 }: SheetPrimitive.Popup.Props & {
   side?: 'top' | 'right' | 'bottom' | 'left';
   showCloseButton?: boolean;
 }) {
+  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   return (
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
+        ref={popupRef}
         data-side={side}
         className={cn(
           'bg-surface-primary text-fg-primary paragraph-regular-primary shadow-elevation-2 fixed z-50 flex flex-col gap-4 bg-clip-padding transition duration-200 ease-in-out outline-none',
