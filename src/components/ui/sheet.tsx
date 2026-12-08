@@ -6,23 +6,22 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import {
-  CloseOnHideProvider,
-  useOverlayRootState,
+  ActivityHideProvider,
+  useOverlayActionsRef,
   usePopupActivityRef,
 } from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
-  const state = useOverlayRootState(props);
+  const actionsRef = useOverlayActionsRef(props.actionsRef);
   return (
-    <CloseOnHideProvider value={state.close}>
+    <ActivityHideProvider value={actionsRef}>
       <SheetPrimitive.Root
         data-slot="sheet"
         {...props}
-        open={state.open}
-        onOpenChange={state.onOpenChange}
+        actionsRef={actionsRef}
       />
-    </CloseOnHideProvider>
+    </ActivityHideProvider>
   );
 }
 

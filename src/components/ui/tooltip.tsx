@@ -5,8 +5,8 @@ import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
 import {
-  CloseOnHideProvider,
-  useOverlayRootState,
+  ActivityHideProvider,
+  useOverlayActionsRef,
   usePopupActivityRef,
 } from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
@@ -114,16 +114,15 @@ function TooltipProvider({
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-  const state = useOverlayRootState(props);
+  const actionsRef = useOverlayActionsRef(props.actionsRef);
   return (
-    <CloseOnHideProvider value={state.close}>
+    <ActivityHideProvider value={actionsRef}>
       <TooltipPrimitive.Root
         data-slot="tooltip"
         {...props}
-        open={state.open}
-        onOpenChange={state.onOpenChange}
+        actionsRef={actionsRef}
       />
-    </CloseOnHideProvider>
+    </ActivityHideProvider>
   );
 }
 

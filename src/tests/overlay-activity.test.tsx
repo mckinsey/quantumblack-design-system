@@ -1,5 +1,5 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { Activity, StrictMode, useState } from 'react';
+import { Activity, StrictMode, createRef, useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {
@@ -177,3 +177,20 @@ describe.each(Object.entries(overlays))(
     });
   },
 );
+
+describe('actionsRef passthrough', () => {
+  it('still exposes Base UI actions to a consumer-supplied actionsRef', async () => {
+    const actionsRef = createRef<{
+      close: () => void;
+      unmount: () => void;
+    } | null>();
+    render(
+      <Popover defaultOpen actionsRef={actionsRef}>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverContent>Popover content</PopoverContent>
+      </Popover>,
+    );
+    expect(await screen.findByText('Popover content')).toBeTruthy();
+    expect(typeof actionsRef.current?.close).toBe('function');
+  });
+});

@@ -6,8 +6,8 @@ import * as React from 'react';
 import { Icon } from '@/components/ui/icon';
 import { IconShell } from '@/components/ui/icon-shell';
 import {
-  CloseOnHideProvider,
-  useOverlayRootState,
+  ActivityHideProvider,
+  useOverlayActionsRef,
   usePopupActivityRef,
 } from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
@@ -42,16 +42,15 @@ function CheckboxItemMark() {
 }
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
-  const state = useOverlayRootState(props);
+  const actionsRef = useOverlayActionsRef(props.actionsRef);
   return (
-    <CloseOnHideProvider value={state.close}>
+    <ActivityHideProvider value={actionsRef}>
       <MenuPrimitive.Root
         data-slot="dropdown-menu"
         {...props}
-        open={state.open}
-        onOpenChange={state.onOpenChange}
+        actionsRef={actionsRef}
       />
-    </CloseOnHideProvider>
+    </ActivityHideProvider>
   );
 }
 

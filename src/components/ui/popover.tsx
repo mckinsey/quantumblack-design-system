@@ -4,23 +4,22 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import {
-  CloseOnHideProvider,
-  useOverlayRootState,
+  ActivityHideProvider,
+  useOverlayActionsRef,
   usePopupActivityRef,
 } from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  const state = useOverlayRootState(props);
+  const actionsRef = useOverlayActionsRef(props.actionsRef);
   return (
-    <CloseOnHideProvider value={state.close}>
+    <ActivityHideProvider value={actionsRef}>
       <PopoverPrimitive.Root
         data-slot="popover"
         {...props}
-        open={state.open}
-        onOpenChange={state.onOpenChange}
+        actionsRef={actionsRef}
       />
-    </CloseOnHideProvider>
+    </ActivityHideProvider>
   );
 }
 

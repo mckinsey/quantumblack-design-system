@@ -7,8 +7,8 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import {
-  CloseOnHideProvider,
-  useOverlayRootState,
+  ActivityHideProvider,
+  useOverlayActionsRef,
   usePopupActivityRef,
 } from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
@@ -48,16 +48,15 @@ const dialogDescriptionPb =
   'group-data-[size=xs]/dialog:pb-4 group-data-[size=sm]/dialog:pb-6 group-data-[size=default]/dialog:pb-6 group-data-[size=lg]/dialog:pb-6';
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  const state = useOverlayRootState(props);
+  const actionsRef = useOverlayActionsRef(props.actionsRef);
   return (
-    <CloseOnHideProvider value={state.close}>
+    <ActivityHideProvider value={actionsRef}>
       <DialogPrimitive.Root
         data-slot="dialog"
         {...props}
-        open={state.open}
-        onOpenChange={state.onOpenChange}
+        actionsRef={actionsRef}
       />
-    </CloseOnHideProvider>
+    </ActivityHideProvider>
   );
 }
 
