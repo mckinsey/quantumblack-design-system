@@ -132,8 +132,11 @@ function useOverlayOpenState<TDetails>(props: {
 
   const handleOpenChange = React.useCallback(
     (next: boolean, details: TDetails) => {
-      setUncontrolled(next);
+      // Let the consumer cancel the change first, as Base UI does.
       onOpenChangeRef.current?.(next, details);
+      const canceled = (details as { isCanceled?: boolean } | undefined)
+        ?.isCanceled;
+      if (!canceled) setUncontrolled(next);
     },
     [],
   );
@@ -143,14 +146,25 @@ function useOverlayOpenState<TDetails>(props: {
       current: {
         close: () => {
           if (!openRef.current) return;
-          // Base UI does not expose a way to build real event details.
+          // Base UI does not expose a way to build real event details, so this
+          // mirrors their shape, with a working `cancel()`.
+          let canceled = false;
+          let propagation = false;
           handleOpenChange(false, {
             reason: 'none',
             event: new Event('activity-hide'),
-            cancel() {},
-            allowPropagation() {},
-            isCanceled: false,
-            isPropagationAllowed: false,
+            cancel() {
+              canceled = true;
+            },
+            allowPropagation() {
+              propagation = true;
+            },
+            get isCanceled() {
+              return canceled;
+            },
+            get isPropagationAllowed() {
+              return propagation;
+            },
           } as unknown as TDetails);
         },
       },

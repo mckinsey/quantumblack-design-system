@@ -383,3 +383,29 @@ describe('consumer ref cleanup', () => {
     expect(visibleText('Popover content')).toBe(false);
   });
 });
+
+describe('uncontrolled Select and Combobox honour cancel()', () => {
+  it('does not open when the consumer cancels onOpenChange', async () => {
+    const user = userEvent.setup();
+    render(
+      <Select
+        onOpenChange={(_open, details) => {
+          details.cancel();
+        }}>
+        <SelectTrigger>
+          <SelectValue placeholder="Pick" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a">Option A</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+    await user.click(screen.getByRole('combobox'));
+    await act(async () => {
+      await new Promise(r => setTimeout(r, 100));
+    });
+    expect(screen.getByRole('combobox').getAttribute('aria-expanded')).toBe(
+      'false',
+    );
+  });
+});
