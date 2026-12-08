@@ -269,4 +269,30 @@ describe('consumer ref cleanup', () => {
       node.remove();
     },
   );
+  it('stays hidden when hidden again before the restore timer fires', async () => {
+    render(
+      <Harness>
+        <Popover open onOpenChange={() => {}}>
+          <PopoverTrigger>Open</PopoverTrigger>
+          <PopoverContent>Popover content</PopoverContent>
+        </Popover>
+      </Harness>,
+    );
+    expect(await screen.findByText('Popover content')).toBeTruthy();
+    const toggle = () =>
+      act(async () => {
+        screen.getByText('toggle panel').click();
+      });
+    await toggle(); // hide
+    await toggle(); // show: starts the restore timer
+    await toggle(); // hide again before it fires
+    await act(async () => {
+      await new Promise(r => setTimeout(r, 250));
+    });
+    const popup = document.querySelector<HTMLElement>(
+      '[data-slot=popover-content]',
+    );
+    expect(popup?.style.display).toBe('none');
+    expect(visibleText('Popover content')).toBe(false);
+  });
 });

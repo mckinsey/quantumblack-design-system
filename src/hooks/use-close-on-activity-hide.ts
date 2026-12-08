@@ -60,6 +60,8 @@ function restoreIfStillOpen(node: HTMLElement) {
   setTimeout(() => {
     if (!node.isConnected) return;
     if (node.dataset.hiddenWithBody === undefined) return;
+    // Hidden again by Activity since the timer started: stay hidden.
+    if (node.dataset.qbdsAttached !== 'true') return;
     if (node.hasAttribute('data-open')) restoreNode(node);
   }, CLOSE_SETTLE_MS);
 }
