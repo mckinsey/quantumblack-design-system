@@ -12,6 +12,11 @@ import {
   inputSizeDefinitions,
   inputVariantStyles,
 } from '@/components/ui/input';
+import {
+  ActivityHideProvider,
+  useOverlayOpenState,
+  usePopupActivityRef,
+} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 export type SelectSize = 'sm' | 'default' | 'lg';
@@ -193,11 +198,19 @@ function Select({
   children,
   ...props
 }: SelectProps) {
+  const state = useOverlayOpenState(props);
   return (
     <SelectContext.Provider value={{ size, disabled }}>
-      <SelectPrimitive.Root data-slot="select" disabled={disabled} {...props}>
-        {children}
-      </SelectPrimitive.Root>
+      <ActivityHideProvider value={state.actionsRef}>
+        <SelectPrimitive.Root
+          data-slot="select"
+          disabled={disabled}
+          {...props}
+          open={state.open}
+          onOpenChange={state.onOpenChange}>
+          {children}
+        </SelectPrimitive.Root>
+      </ActivityHideProvider>
     </SelectContext.Provider>
   );
 }
@@ -259,6 +272,7 @@ function SelectContent({
   className?: string;
   children?: React.ReactNode;
 }) {
+  const popupRef = usePopupActivityRef<HTMLDivElement>();
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -268,6 +282,7 @@ function SelectContent({
         {...positionerProps}>
         <SelectPrimitive.Popup
           data-slot="select-content"
+          ref={popupRef}
           className={cn(
             'bg-fill-active-inverse text-fg-primary',
             'relative z-50 overflow-hidden',

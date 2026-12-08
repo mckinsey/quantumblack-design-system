@@ -11,6 +11,19 @@ import { Activity, StrictMode, createRef, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from '@/components/ui/combobox';
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu';
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -28,6 +41,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import {
   Sheet,
   SheetContent,
@@ -49,8 +69,69 @@ afterEach(() => {
 
 const overlays: Record<
   string,
-  { content: string; node: () => React.ReactNode }
+  {
+    content: string;
+    node: () => React.ReactNode;
+    reopen?: (user: ReturnType<typeof userEvent.setup>) => Promise<void>;
+    /** Select keeps its popup mounted after closing in jsdom. */
+    isClosed?: () => boolean;
+  }
 > = {
+  select: {
+    content: 'Option A',
+    isClosed: () =>
+      screen.getByRole('combobox').getAttribute('aria-expanded') === 'false',
+    node: () => (
+      <Select defaultOpen>
+        <SelectTrigger>
+          <SelectValue placeholder="Pick" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a">Option A</SelectItem>
+        </SelectContent>
+      </Select>
+    ),
+    reopen: async user => {
+      await user.click(screen.getByRole('combobox'));
+    },
+  },
+  combobox: {
+    content: 'Combo A',
+    node: () => (
+      <Combobox defaultOpen items={['Combo A']}>
+        <ComboboxInput placeholder="Search" />
+        <ComboboxContent>
+          <ComboboxList>
+            {(item: string) => (
+              <ComboboxItem key={item} value={item}>
+                {item}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    ),
+    reopen: async user => {
+      await user.click(screen.getByRole('combobox'));
+    },
+  },
+  'context-menu': {
+    content: 'Context item',
+    node: () => (
+      <ContextMenu defaultOpen>
+        <ContextMenuTrigger>Open</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Context item</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+    ),
+    reopen: async user => {
+      await user.pointer({
+        keys: '[MouseRight]',
+        target: screen.getByText('Open'),
+      });
+    },
+  },
   popover: {
     content: 'Popover content',
     node: () => (
@@ -140,7 +221,7 @@ const backdropsHiddenByHook = () =>
 
 describe.each(Object.entries(overlays))(
   '%s inside <Activity>',
-  (name, { content, node }) => {
+  (name, { content, node, reopen, isClosed }) => {
     it('leaves nothing on screen when the Activity is hidden', async () => {
       render(
         <StrictMode>
@@ -172,15 +253,21 @@ describe.each(Object.entries(overlays))(
       await toggle();
 
       // The root really closed: the popup and any backdrop are removed.
-      await waitFor(() => expect(screen.queryByText(content)).toBeNull());
-      expect(document.querySelector('[data-slot$="-overlay"]')).toBeNull();
+      if (isClosed) {
+        await waitFor(() => expect(isClosed()).toBe(true));
+      } else {
+        await waitFor(() => expect(screen.queryByText(content)).toBeNull());
+        expect(document.querySelector('[data-slot$="-overlay"]')).toBeNull();
+      }
 
       // And it is usable again through its trigger.
-      const trigger = screen.getByText(/^(Open)$/);
-      if (name === 'tooltip') await user.hover(trigger);
-      else await user.click(trigger);
-      expect(await screen.findByText(content)).toBeTruthy();
-      expect(visibleText(content)).toBe(true);
+      if (reopen) await reopen(user);
+      else if (name === 'tooltip') await user.hover(screen.getByText('Open'));
+      else await user.click(screen.getByText('Open'));
+      if (isClosed) {
+        await waitFor(() => expect(isClosed()).toBe(false));
+      }
+      await waitFor(() => expect(visibleText(content)).toBe(true));
     });
 
     it('stays open across re-renders and StrictMode double attach', async () => {

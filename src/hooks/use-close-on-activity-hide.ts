@@ -55,14 +55,36 @@ function restoreNode(node: HTMLElement) {
   delete node.dataset.hiddenWithBody;
 }
 
-/** After a close was requested, undo the hiding if the node is still open. */
+/**
+ * After a close was requested, undo the hiding when the node is still open
+ * (a controlled root that rejected the close) or opens again later (popups
+ * such as Select's stay mounted after closing).
+ */
 function restoreIfStillOpen(node: HTMLElement) {
+  let sawClosed = !node.hasAttribute('data-open');
+  const observer = new MutationObserver(() => {
+    if (node.dataset.hiddenWithBody === undefined) {
+      observer.disconnect();
+      return;
+    }
+    if (!node.hasAttribute('data-open')) {
+      sawClosed = true;
+    } else if (sawClosed && node.dataset.qbdsAttached === 'true') {
+      observer.disconnect();
+      restoreNode(node);
+    }
+  });
+  observer.observe(node, { attributes: true, attributeFilter: ['data-open'] });
+
   setTimeout(() => {
-    if (!node.isConnected) return;
-    if (node.dataset.hiddenWithBody === undefined) return;
+    if (!node.isConnected) return observer.disconnect();
+    if (node.dataset.hiddenWithBody === undefined) return observer.disconnect();
     // Hidden again by Activity since the timer started: stay hidden.
     if (node.dataset.qbdsAttached !== 'true') return;
-    if (node.hasAttribute('data-open')) restoreNode(node);
+    if (node.hasAttribute('data-open')) {
+      observer.disconnect();
+      restoreNode(node);
+    }
   }, CLOSE_SETTLE_MS);
 }
 
@@ -86,6 +108,57 @@ function useOverlayActionsRef<TActions extends OverlayActions>(
       },
     };
   }, [userRef]);
+}
+
+/**
+ * For roots whose Base UI actions have no `close()` (Select, Combobox): own the
+ * open state (controlled or uncontrolled) so the popup can close the root. Pass
+ * the returned `open` and `onOpenChange` to the Base UI root and the returned
+ * `actionsRef` to `ActivityHideProvider`.
+ */
+function useOverlayOpenState<TDetails>(props: {
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean, details: TDetails) => void;
+}) {
+  const { open: openProp, defaultOpen = false, onOpenChange } = props;
+  const [uncontrolled, setUncontrolled] = React.useState(defaultOpen);
+  const open = openProp ?? uncontrolled;
+
+  const openRef = React.useRef(open);
+  openRef.current = open;
+  const onOpenChangeRef = React.useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+
+  const handleOpenChange = React.useCallback(
+    (next: boolean, details: TDetails) => {
+      setUncontrolled(next);
+      onOpenChangeRef.current?.(next, details);
+    },
+    [],
+  );
+
+  const actionsRef = React.useMemo<OverlayActionsRef>(
+    () => ({
+      current: {
+        close: () => {
+          if (!openRef.current) return;
+          // Base UI does not expose a way to build real event details.
+          handleOpenChange(false, {
+            reason: 'none',
+            event: new Event('activity-hide'),
+            cancel() {},
+            allowPropagation() {},
+            isCanceled: false,
+            isPropagationAllowed: false,
+          } as unknown as TDetails);
+        },
+      },
+    }),
+    [handleOpenChange],
+  );
+
+  return { open, onOpenChange: handleOpenChange, actionsRef };
 }
 
 type DetachHandlers = {
@@ -189,5 +262,6 @@ export {
   ActivityHideProvider,
   useBackdropActivityRef,
   useOverlayActionsRef,
+  useOverlayOpenState,
   usePopupActivityRef,
 };

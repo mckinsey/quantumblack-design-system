@@ -7,6 +7,11 @@ import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { inputVariantStyles } from '@/components/ui/input';
 import { InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
+import {
+  ActivityHideProvider,
+  useOverlayOpenState,
+  usePopupActivityRef,
+} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 // Defer border/bg/focus-ring/rounding/padding to the InputGroup wrapper
@@ -26,9 +31,16 @@ function useComboboxAnchorRef() {
 
 function Combobox(props: React.ComponentProps<typeof ComboboxPrimitive.Root>) {
   const anchorRef = React.useRef<HTMLDivElement | null>(null);
+  const state = useOverlayOpenState(props);
   return (
     <ComboboxAnchorContext.Provider value={anchorRef}>
-      <ComboboxPrimitive.Root {...props} />
+      <ActivityHideProvider value={state.actionsRef}>
+        <ComboboxPrimitive.Root
+          {...props}
+          open={state.open}
+          onOpenChange={state.onOpenChange}
+        />
+      </ActivityHideProvider>
     </ComboboxAnchorContext.Provider>
   );
 }
@@ -135,6 +147,7 @@ function ComboboxContent({
   align = 'start',
   alignOffset = 0,
   anchor: anchorProp,
+  ref,
   ...props
 }: ComboboxPrimitive.Popup.Props &
   Pick<
@@ -143,6 +156,7 @@ function ComboboxContent({
   >) {
   const anchorRef = useComboboxAnchorRef();
   const anchor = anchorProp ?? anchorRef;
+  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
 
   return (
     <ComboboxPrimitive.Portal>
@@ -155,6 +169,7 @@ function ComboboxContent({
         className="isolate z-50">
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
+          ref={popupRef}
           className={cn(
             // Match SelectContent: background, text, padding
             'bg-stateslayer-overlay-active-inverse text-fg-primary p-1',

@@ -5,6 +5,11 @@ import * as React from 'react';
 
 import { Icon } from '@/components/ui/icon';
 import { IconShell } from '@/components/ui/icon-shell';
+import {
+  ActivityHideProvider,
+  useOverlayActionsRef,
+  usePopupActivityRef,
+} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 type ContextMenuSize = 'default' | 'lg';
@@ -36,7 +41,16 @@ function CheckboxItemMark() {
 }
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
-  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
+  const actionsRef = useOverlayActionsRef(props.actionsRef);
+  return (
+    <ActivityHideProvider value={actionsRef}>
+      <ContextMenuPrimitive.Root
+        data-slot="context-menu"
+        {...props}
+        actionsRef={actionsRef}
+      />
+    </ActivityHideProvider>
+  );
 }
 
 function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props) {
@@ -65,6 +79,7 @@ function ContextMenuContent({
   sideOffset = 0,
   className,
   size = 'default',
+  ref,
   ...props
 }: ContextMenuPrimitive.Popup.Props &
   Pick<
@@ -73,6 +88,7 @@ function ContextMenuContent({
   > & {
     size?: ContextMenuSize;
   }) {
+  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   return (
     <ContextMenuSizeContext.Provider value={size}>
       <ContextMenuPrimitive.Portal>
@@ -84,6 +100,7 @@ function ContextMenuContent({
           sideOffset={sideOffset}>
           <ContextMenuPrimitive.Popup
             data-slot="context-menu-content"
+            ref={popupRef}
             data-size={size}
             className={cn(popupMotion, 'p-2', className)}
             {...props}
