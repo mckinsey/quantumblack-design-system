@@ -101,17 +101,26 @@ function useActivityAwareRef<T extends HTMLElement>(
   const handlersRef = React.useRef(handlers);
   handlersRef.current = handlers;
   const currentRef = React.useRef<T | null>(null);
+  // Cleanup returned by the caller's ref callback. Kept across invocations so
+  // it runs exactly once whether detachment arrives as `null` or as our own
+  // returned cleanup.
+  const userCleanupRef = React.useRef<void | (() => void)>(undefined);
+  const userAttachedRef = React.useRef(false);
 
   return React.useCallback(
     (node: T | null) => {
-      let release: void | (() => void);
-      if (typeof userRef === 'function') {
-        release = userRef(node) as void | (() => void);
-      } else if (userRef) {
-        (userRef as React.RefObject<T | null>).current = node;
-      }
+      const detachUser = () => {
+        if (!userAttachedRef.current) return;
+        userAttachedRef.current = false;
+        const cleanup = userCleanupRef.current;
+        userCleanupRef.current = undefined;
+        if (typeof cleanup === 'function') cleanup();
+        else if (typeof userRef === 'function') userRef(null);
+        else if (userRef) (userRef as React.RefObject<T | null>).current = null;
+      };
 
       const onDetach = (detached: T) => {
+        detachUser();
         if (currentRef.current === detached) currentRef.current = null;
         delete detached.dataset.qbdsAttached;
         queueMicrotask(() => {
@@ -129,7 +138,17 @@ function useActivityAwareRef<T extends HTMLElement>(
       if (!node) {
         const prev = currentRef.current;
         if (prev) onDetach(prev);
+        else detachUser();
         return;
+      }
+
+      // Attach (a re-attach without a detach first releases the old one).
+      detachUser();
+      userAttachedRef.current = true;
+      if (typeof userRef === 'function') {
+        userCleanupRef.current = userRef(node) as void | (() => void);
+      } else if (userRef) {
+        (userRef as React.RefObject<T | null>).current = node;
       }
 
       currentRef.current = node;
@@ -143,12 +162,7 @@ function useActivityAwareRef<T extends HTMLElement>(
         });
       }
 
-      return () => {
-        if (typeof release === 'function') release();
-        else if (typeof userRef === 'function') userRef(null);
-        else if (userRef) (userRef as React.RefObject<T | null>).current = null;
-        onDetach(node);
-      };
+      return () => onDetach(node);
     },
     [userRef],
   );

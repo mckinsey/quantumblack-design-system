@@ -1,7 +1,14 @@
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Activity, StrictMode, createRef, useState } from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   Dialog,
@@ -34,6 +41,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { usePopupActivityRef } from '@/hooks/use-close-on-activity-hide';
 
 afterEach(() => {
   cleanup();
@@ -232,4 +240,33 @@ describe('controlled overlay that stays open', () => {
     await toggle();
     await waitFor(() => expect(visibleText('Popover content')).toBe(true));
   });
+});
+
+describe('consumer ref cleanup', () => {
+  it.each(['null call', 'returned cleanup'])(
+    "runs the consumer's ref cleanup exactly once via %s",
+    mode => {
+      const userCleanup = vi.fn();
+      const userRef = vi.fn(() => userCleanup);
+      const { result } = renderHook(() =>
+        usePopupActivityRef<HTMLDivElement>(userRef),
+      );
+      const node = document.createElement('div');
+      document.body.appendChild(node);
+
+      const detach = result.current(node) as () => void;
+      expect(userRef).toHaveBeenCalledWith(node);
+
+      if (mode === 'null call') {
+        result.current(null);
+        detach();
+      } else {
+        detach();
+        result.current(null);
+      }
+      expect(userCleanup).toHaveBeenCalledTimes(1);
+      expect(userRef).toHaveBeenCalledTimes(1);
+      node.remove();
+    },
+  );
 });
