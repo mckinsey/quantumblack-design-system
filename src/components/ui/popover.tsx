@@ -6,6 +6,7 @@ import * as React from 'react';
 import {
   EscapeOwnerProvider,
   useConsumeEscape,
+  useEscapeOwnerAnchor,
   useEscapeOwnerRef,
 } from '@/hooks/use-consume-escape';
 import { cn } from '@/lib/utils';
@@ -52,6 +53,7 @@ function PopoverContent({
     'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
   >) {
   const popupRef = useEscapeOwnerRef<HTMLDivElement>('popup', ref);
+  useEscapeOwnerAnchor(anchor);
 
   return (
     <PopoverPrimitive.Portal>

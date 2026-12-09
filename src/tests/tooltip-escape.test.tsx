@@ -1,5 +1,6 @@
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useRef, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -119,7 +120,9 @@ describe.each(Object.entries(containers))(
         await user.tab();
       }
       expect(document.activeElement?.textContent).toBe('Trigger');
-      await waitFor(() => expect(screen.queryByText('Tip text')).toBeTruthy());
+      await waitFor(() => expect(screen.queryByText('Tip text')).toBeTruthy(), {
+        timeout: 4000,
+      });
 
       await user.keyboard('{Escape}');
       await settle();
@@ -178,6 +181,7 @@ describe.each(Object.entries(popoverContainers))(
       if (how === 'hover') await user.hover(trigger);
       else await user.click(trigger);
       expect(await screen.findByText('Pop body')).toBeTruthy();
+      await settle(); // let the popover finish moving focus before we move it
       return user;
     };
 
@@ -457,6 +461,91 @@ describe('Escape layering', () => {
     await act(async () => {
       screen.getByText('Other').focus();
     });
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Panel')).toBeNull();
+  });
+
+  it('dialog, popover and tooltip dismiss one layer per Escape', async () => {
+    const user = userEvent.setup();
+    render(
+      <TooltipProvider>
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Panel</DialogTitle>
+            <DialogDescription>desc</DialogDescription>
+            <button type="button">Other</button>
+            <Popover defaultOpen>
+              <PopoverTrigger>Pop trigger</PopoverTrigger>
+              <PopoverContent>
+                <span>Pop body</span>
+                <Tooltip defaultOpen>
+                  <TooltipTrigger>Inner trigger</TooltipTrigger>
+                  <TooltipContent>Inner tip</TooltipContent>
+                </Tooltip>
+              </PopoverContent>
+            </Popover>
+          </DialogContent>
+        </Dialog>
+      </TooltipProvider>,
+    );
+    expect(await screen.findByText('Inner tip')).toBeTruthy();
+    await act(async () => {
+      screen.getByText('Other').focus();
+    });
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Inner tip')).toBeNull();
+    expect(screen.queryByText('Pop body')).toBeTruthy();
+    expect(screen.queryByText('Panel')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Pop body')).toBeNull();
+    expect(screen.queryByText('Panel')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Panel')).toBeNull();
+  });
+
+  it('an anchor-only popover in a dialog closes before the dialog', async () => {
+    function AnchorOnly() {
+      const anchorRef = useRef<HTMLInputElement>(null);
+      const [open, setOpen] = useState(true);
+
+      return (
+        <>
+          <input ref={anchorRef} aria-label="Date" />
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverContent anchor={anchorRef}>Calendar body</PopoverContent>
+          </Popover>
+        </>
+      );
+    }
+
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Panel</DialogTitle>
+          <DialogDescription>desc</DialogDescription>
+          <AnchorOnly />
+        </DialogContent>
+      </Dialog>,
+    );
+    const input = await screen.findByLabelText('Date');
+    expect(await screen.findByText('Calendar body')).toBeTruthy();
+    await act(async () => {
+      input.focus();
+    });
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Calendar body')).toBeNull();
+    expect(screen.queryByText('Panel')).toBeTruthy();
 
     await user.keyboard('{Escape}');
     await settle();

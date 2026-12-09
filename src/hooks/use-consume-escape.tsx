@@ -8,6 +8,10 @@ type OpenChangeHandler<TDetails> = (open: boolean, details: TDetails) => void;
 type EscapeOwner = {
   trigger: HTMLElement | null;
   popup: HTMLElement | null;
+  /** Positioning anchor of a popover that has no Trigger part. */
+  anchor: unknown;
+  /** The overlay root this one is rendered inside, across portals. */
+  parent: React.RefObject<EscapeOwner> | null;
 };
 
 const EscapeOwnerContext =
@@ -27,17 +31,34 @@ const openLayers: symbol[] = [];
 const OPEN_LAYER =
   '[role="menu"][data-open],[role="presentation"][data-open] [role="listbox"],[role="dialog"][data-open],[role="alertdialog"][data-open]';
 
+function resolveAnchor(anchor: unknown): HTMLElement | null {
+  const value: unknown = typeof anchor === 'function' ? anchor() : anchor;
+  const element =
+    value && typeof value === 'object' && 'current' in value
+      ? value.current
+      : value;
+
+  return element instanceof HTMLElement ? element : null;
+}
+
 /**
  * True when another popup is open above `owner`: any open layer that is not
- * `owner`'s own popup, sits inside it, or contains its trigger (a layer that
- * contains the trigger surrounds the overlay, so it is below it).
+ * `owner`'s own popup or inside it, and that does not surround the overlay. A
+ * layer surrounds it when it contains the trigger, anchor or popup of the
+ * overlay or of any overlay it is rendered inside (React ancestry, so it holds
+ * across portals).
  */
 function hasLayerAbove(owner: EscapeOwner) {
-  const { trigger, popup } = owner;
+  const surrounded: HTMLElement[] = [];
+  for (let o: EscapeOwner | null = owner; o; o = o.parent?.current ?? null) {
+    for (const node of [o.trigger, resolveAnchor(o.anchor), o.popup]) {
+      if (node) surrounded.push(node);
+    }
+  }
 
   for (const layer of document.querySelectorAll(OPEN_LAYER)) {
-    if (popup && popup.contains(layer)) continue;
-    if (layer.contains(popup) || (trigger && layer.contains(trigger))) continue;
+    if (owner.popup?.contains(layer)) continue;
+    if (surrounded.some(node => layer.contains(node))) continue;
     return true;
   }
 
@@ -78,7 +99,14 @@ function useConsumeEscape<TDetails>(props: {
   const open = openProp ?? uncontrolled;
   const canClose = openProp === undefined || onOpenChange !== undefined;
 
-  const owner = React.useRef<EscapeOwner>({ trigger: null, popup: null });
+  const parent = React.useContext(EscapeOwnerContext);
+  const owner = React.useRef<EscapeOwner>({
+    trigger: null,
+    popup: null,
+    anchor: null,
+    parent,
+  });
+  owner.current.parent = parent;
 
   const onOpenChangeRef = React.useRef(onOpenChange);
   onOpenChangeRef.current = onOpenChange;
@@ -157,11 +185,30 @@ function useConsumeEscape<TDetails>(props: {
 const EscapeOwnerProvider = EscapeOwnerContext.Provider;
 
 /**
+ * Registers the positioning anchor of a root that has no Trigger part (a
+ * popover opened from an input, say). It only widens which layers count as
+ * surrounding the overlay; focus on it is not treated as focus inside.
+ */
+function useEscapeOwnerAnchor(anchor: unknown) {
+  const owner = React.useContext(EscapeOwnerContext);
+
+  React.useEffect(() => {
+    const current = owner?.current;
+    if (!current) return;
+    current.anchor = anchor;
+
+    return () => {
+      current.anchor = null;
+    };
+  }, [owner, anchor]);
+}
+
+/**
  * Ref callback for a root part (`trigger` or `popup`) that registers its
  * element with the root's owner and forwards to the caller's own ref.
  */
 function useEscapeOwnerRef<T extends HTMLElement>(
-  part: keyof EscapeOwner,
+  part: 'trigger' | 'popup',
   userRef?: React.Ref<T>,
 ) {
   const owner = React.useContext(EscapeOwnerContext);
@@ -177,4 +224,9 @@ function useEscapeOwnerRef<T extends HTMLElement>(
   );
 }
 
-export { EscapeOwnerProvider, useConsumeEscape, useEscapeOwnerRef };
+export {
+  EscapeOwnerProvider,
+  useConsumeEscape,
+  useEscapeOwnerAnchor,
+  useEscapeOwnerRef,
+};
