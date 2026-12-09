@@ -51,8 +51,8 @@ const divider = figma.code`
 const headerBlock = hasHeader
   ? figma.code`
         <PopoverHeader>
-          <PopoverTitle>${title}</PopoverTitle>
-          ${hasDescription ? figma.code`<PopoverDescription>${description}</PopoverDescription>` : figma.code``}
+          <PopoverTitle>{${JSON.stringify(title)}}</PopoverTitle>
+          ${hasDescription ? figma.code`<PopoverDescription>{${JSON.stringify(description)}}</PopoverDescription>` : figma.code``}
           ${hasDivider ? divider : figma.code``}
         </PopoverHeader>
       `

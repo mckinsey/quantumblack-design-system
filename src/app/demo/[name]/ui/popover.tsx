@@ -122,18 +122,20 @@ function ViewOption({
 
 function CompactSelect({
   id,
+  label,
   items,
   defaultValue,
   className,
 }: {
   id: string;
+  label: string;
   items: { value: string; label: string }[];
   defaultValue: string;
   className?: string;
 }) {
   return (
     <Select size="sm" items={items} defaultValue={defaultValue}>
-      <SelectTrigger id={id} className={className}>
+      <SelectTrigger id={id} aria-label={label} className={className}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -518,12 +520,14 @@ export function PopoverSortList() {
             <div key={i} className="flex items-center gap-2">
               <CompactSelect
                 id={`sort-col-${i}`}
+                label={`Sort ${i + 1} column`}
                 items={sortColumnItems}
                 defaultValue={i === 0 ? 'title' : 'status'}
                 className="w-36"
               />
               <CompactSelect
                 id={`sort-dir-${i}`}
+                label={`Sort ${i + 1} direction`}
                 items={sortDirItems}
                 defaultValue={i === 0 ? 'asc' : 'desc'}
                 className="w-24"
@@ -583,12 +587,14 @@ export function PopoverFilterList() {
               </span>
               <CompactSelect
                 id={`filter-col-${i}`}
+                label={`Filter ${i + 1} column`}
                 items={filterColItems}
                 defaultValue={i === 0 ? 'title' : 'status'}
                 className="w-32"
               />
               <CompactSelect
                 id={`filter-op-${i}`}
+                label={`Filter ${i + 1} operator`}
                 items={filterOpItems}
                 defaultValue="contains"
                 className="w-28"
