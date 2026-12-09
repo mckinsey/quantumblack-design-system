@@ -14,27 +14,42 @@ type TagToggleVariant = 'default' | 'outline';
 
 type TagToggleSize = 'xs' | 'sm' | 'default' | 'lg';
 
-const hoverOverlay =
-  'hover:[background-image:linear-gradient(var(--color-stateslayer-overlay-hover),var(--color-stateslayer-overlay-hover))] disabled:hover:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]!';
+const overlay = (state: string, token: string) =>
+  `${state}:[background-image:linear-gradient(var(--color-stateslayer-overlay-${token}),var(--color-stateslayer-overlay-${token}))]`;
 
-const pressedOverlay =
-  'active:[background-image:linear-gradient(var(--color-stateslayer-overlay-pressed),var(--color-stateslayer-overlay-pressed))] disabled:active:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]!';
+const disabledGradient = overlay('disabled', 'disabled');
 
-const disabledOverlay =
-  'disabled:[background-image:linear-gradient(var(--color-stateslayer-overlay-disabled),var(--color-stateslayer-overlay-disabled))]';
+const stateOverlays = [
+  overlay('hover', 'hover'),
+  `disabled:${overlay('hover', 'disabled')}!`,
+  overlay('active', 'pressed'),
+  `disabled:${overlay('active', 'disabled')}!`,
+  disabledGradient,
+];
 
-const nonPillPadding = {
-  xs: '!pl-1 !pr-2',
-  sm: '!pl-1 !pr-2',
-  default: '!pl-1 !pr-2',
-  lg: '!px-2',
-} as const;
+/**
+ * Padding follows content: symmetric by default (matches Tag), and
+ * optically balanced when a leading icon (`data-slot="icon"`) is present.
+ */
+const withIcon = (padding: string) =>
+  padding
+    .split(' ')
+    .map(c => `has-[>[data-slot=icon]]:${c}`)
+    .join(' ');
 
-const pillPadding = {
-  xs: '!pl-1 !pr-2',
-  sm: '!pl-2 !pr-3',
-  default: '!pl-2 !pr-3',
-  lg: '!pl-2 !pr-3',
+const iconPadding = {
+  rect: {
+    xs: withIcon('pl-1 pr-2'),
+    sm: withIcon('pl-1 pr-2'),
+    default: withIcon('pl-1 pr-2'),
+    lg: withIcon('pl-2 pr-2'),
+  },
+  pill: {
+    xs: withIcon('pl-1 pr-2'),
+    sm: withIcon('pl-2 pr-3'),
+    default: withIcon('pl-2 pr-3'),
+    lg: withIcon('pl-2 pr-3'),
+  },
 } as const;
 
 function tagToggleClasses({
@@ -51,19 +66,14 @@ function tagToggleClasses({
   return cn(
     tagSizeVariants({ size, pill }),
 
-    'gap-1',
-    pill !== true && nonPillPadding[size],
-    pill === true && pillPadding[size],
-
+    iconPadding[pill ? 'pill' : 'rect'][size],
     ...tagBaseStyles('disabled'),
     'cursor-pointer group',
     'disabled:text-fg-disabled',
 
     variant === 'default' && [
       'bg-fill-muted text-fg-primary',
-      hoverOverlay,
-      pressedOverlay,
-      disabledOverlay,
+      stateOverlays,
       'focus-visible:bg-fill-muted',
       'data-pressed:bg-fill-active data-pressed:text-fg-primary-inverse',
       'data-pressed:**:data-[slot=icon]:text-fill-active-inverse',
@@ -72,9 +82,7 @@ function tagToggleClasses({
 
     variant === 'outline' && [
       'border border-stroke-tertiary text-fg-primary',
-      hoverOverlay,
-      pressedOverlay,
-      disabledOverlay,
+      stateOverlays,
       'data-pressed:border-stroke-active!',
     ],
 

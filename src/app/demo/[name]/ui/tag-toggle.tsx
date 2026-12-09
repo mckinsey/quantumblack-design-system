@@ -106,6 +106,20 @@ export function TagToggleDisabled() {
   );
 }
 
+/** Text-only tag toggles (no leading icon) */
+export function TagToggleNoIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <TagToggle>Default</TagToggle>
+      <TagToggle variant="outline">Outline</TagToggle>
+      <TagToggle pill>Pill</TagToggle>
+      <TagToggle variant="outline" pill>
+        Outline pill
+      </TagToggle>
+    </div>
+  );
+}
+
 /** Active (selected) tag toggles — Figma state=selected */
 export function TagToggleActive() {
   return (
@@ -145,6 +159,12 @@ export const examples: DemoExample[] = [
     description: 'Tag toggle size options.',
   },
   {
+    name: 'TagToggleNoIcon',
+    title: 'Without Icon',
+    description:
+      'Text-only tag toggles. Padding is symmetric; it becomes icon-balanced only when a leading icon is present.',
+  },
+  {
     name: 'TagToggleActive',
     title: 'Active',
     description:
@@ -163,6 +183,7 @@ export const tagToggle = createLegacyDemo('tag-toggle', examples, {
   TagToggleVariants: <TagToggleVariants />,
   TagTogglePill: <TagTogglePill />,
   TagToggleSizes: <TagToggleSizes />,
+  TagToggleNoIcon: <TagToggleNoIcon />,
   TagToggleActive: <TagToggleActive />,
   TagToggleDisabled: <TagToggleDisabled />,
 });
