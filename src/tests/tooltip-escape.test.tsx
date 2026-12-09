@@ -8,6 +8,13 @@ import {
   DialogDescription,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { DialogTrigger } from '@/components/ui/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
   Popover,
   PopoverContent,
@@ -333,6 +340,123 @@ describe('Escape layering', () => {
     await settle();
     expect(screen.queryByRole('tooltip')).toBeNull();
     expect(screen.queryByText('Panel')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Panel')).toBeNull();
+  });
+
+  it('a dialog opened above a popover closes first, leaving the popover open', async () => {
+    const user = userEvent.setup();
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Pop trigger</PopoverTrigger>
+        <PopoverContent>
+          <span>Pop body</span>
+          <Dialog>
+            <DialogTrigger>Open dialog</DialogTrigger>
+            <DialogContent>
+              <DialogTitle>Modal</DialogTitle>
+              <DialogDescription>desc</DialogDescription>
+              <button type="button">Modal button</button>
+            </DialogContent>
+          </Dialog>
+        </PopoverContent>
+      </Popover>,
+    );
+    await user.click(await screen.findByText('Open dialog'));
+    expect(await screen.findByText('Modal')).toBeTruthy();
+    await act(async () => {
+      screen.getByText('Modal button').focus();
+    });
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Modal')).toBeNull();
+    expect(screen.queryByText('Pop body')).toBeTruthy();
+  });
+
+  it('a tooltip inside an open menu closes before the menu', async () => {
+    const user = userEvent.setup();
+    render(
+      <TooltipProvider>
+        <DropdownMenu defaultOpen>
+          <DropdownMenuTrigger>Menu trigger</DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem>Menu item</DropdownMenuItem>
+            <Tooltip defaultOpen>
+              <TooltipTrigger>Inner trigger</TooltipTrigger>
+              <TooltipContent>Inner tip</TooltipContent>
+            </Tooltip>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </TooltipProvider>,
+    );
+    expect(await screen.findByText('Inner tip')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Inner tip')).toBeNull();
+    expect(screen.queryByText('Menu item')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Menu item')).toBeNull();
+  });
+
+  it('lets focused popover content handle Escape itself', async () => {
+    const user = userEvent.setup();
+    const onCancelEdit = vi.fn();
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Pop trigger</PopoverTrigger>
+        <PopoverContent>
+          <input
+            aria-label="Name"
+            onKeyDown={event => {
+              if (event.key === 'Escape') {
+                event.stopPropagation();
+                onCancelEdit();
+              }
+            }}
+          />
+        </PopoverContent>
+      </Popover>,
+    );
+    const input = await screen.findByLabelText('Name');
+    await act(async () => {
+      input.focus();
+    });
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(onCancelEdit).toHaveBeenCalledTimes(1);
+    expect(screen.queryByLabelText('Name')).toBeTruthy();
+  });
+
+  it('honours details.allowPropagation() so the dialog closes too', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Panel</DialogTitle>
+          <DialogDescription>desc</DialogDescription>
+          <button type="button">Other</button>
+          <TooltipProvider>
+            <Tooltip
+              defaultOpen
+              onOpenChange={(_, details) => details.allowPropagation()}>
+              <TooltipTrigger>Trigger</TooltipTrigger>
+              <TooltipContent>Tip text</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        </DialogContent>
+      </Dialog>,
+    );
+    expect(await screen.findByText('Tip text')).toBeTruthy();
+    await act(async () => {
+      screen.getByText('Other').focus();
+    });
 
     await user.keyboard('{Escape}');
     await settle();

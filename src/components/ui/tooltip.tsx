@@ -4,7 +4,11 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
-import { useConsumeEscape } from '@/hooks/use-consume-escape';
+import {
+  EscapeOwnerProvider,
+  useConsumeEscape,
+  useEscapeOwnerRef,
+} from '@/hooks/use-consume-escape';
 import { cn } from '@/lib/utils';
 
 type TriggerDomProps = React.ComponentProps<'button'> & {
@@ -113,20 +117,24 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   const state = useConsumeEscape(props);
 
   return (
-    <TooltipPrimitive.Root
-      data-slot="tooltip"
-      {...props}
-      open={state.open}
-      onOpenChange={state.onOpenChange}
-    />
+    <EscapeOwnerProvider value={state.owner}>
+      <TooltipPrimitive.Root
+        data-slot="tooltip"
+        {...props}
+        open={state.open}
+        onOpenChange={state.onOpenChange}
+      />
+    </EscapeOwnerProvider>
   );
 }
 
 function TooltipTrigger({
   render,
   children,
+  ref,
   ...props
 }: TooltipPrimitive.Trigger.Props) {
+  const triggerRef = useEscapeOwnerRef<HTMLButtonElement>('trigger', ref);
   const resolvedRender = React.useMemo(() => {
     return (
       triggerProps: TriggerDomProps,
@@ -156,6 +164,7 @@ function TooltipTrigger({
   return (
     <TooltipPrimitive.Trigger
       data-slot="tooltip-trigger"
+      ref={triggerRef}
       {...props}
       render={resolvedRender}>
       {render ? children : null}
@@ -170,12 +179,14 @@ function TooltipContent({
   align = 'center',
   alignOffset = 0,
   children,
+  ref,
   ...props
 }: TooltipPrimitive.Popup.Props &
   Pick<
     TooltipPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset'
   >) {
+  const popupRef = useEscapeOwnerRef<HTMLDivElement>('popup', ref);
   const getTextContent = (node: React.ReactNode): string => {
     if (typeof node === 'string') return node;
     if (typeof node === 'number') return String(node);
@@ -207,6 +218,7 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           role="tooltip"
           data-slot="tooltip-content"
+          ref={popupRef}
           className={cn(
             'bg-fill-primary text-fg-primary-inverse paragraph-small-primary shadow-elevation-1 z-50 w-fit min-w-9 origin-(--transform-origin) rounded-none text-balance',
             isMultiLine ? 'max-w-[220px] p-2' : 'max-w-[140px] p-1',
