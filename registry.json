@@ -17,6 +17,18 @@
       ]
     },
     {
+      "name": "use-consume-escape",
+      "type": "registry:hook",
+      "title": "Use Consume Escape",
+      "description": "Makes the first Escape close a tooltip or popover without closing the dialog or sheet around it.",
+      "files": [
+        {
+          "path": "src/hooks/use-consume-escape.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -567,7 +579,8 @@
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
-        "__REGISTRY_URL__/r/utils.json"
+        "__REGISTRY_URL__/r/utils.json",
+        "__REGISTRY_URL__/r/use-consume-escape.json"
       ],
       "files": [
         {
@@ -912,7 +925,8 @@
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
-        "__REGISTRY_URL__/r/utils.json"
+        "__REGISTRY_URL__/r/utils.json",
+        "__REGISTRY_URL__/r/use-consume-escape.json"
       ],
       "files": [
         {

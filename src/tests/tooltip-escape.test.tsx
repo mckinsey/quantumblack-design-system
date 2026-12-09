@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   Dialog,
@@ -13,6 +13,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemText,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import {
   Sheet,
   SheetContent,
@@ -195,3 +203,128 @@ describe.each(Object.entries(popoverContainers))(
     });
   },
 );
+
+describe('Escape layering', () => {
+  it('a nested tooltip closes before the popover that holds it', async () => {
+    const user = userEvent.setup();
+    render(
+      <TooltipProvider>
+        <Popover defaultOpen>
+          <PopoverTrigger>Pop trigger</PopoverTrigger>
+          <PopoverContent>
+            <span>Pop body</span>
+            <Tooltip defaultOpen>
+              <TooltipTrigger>Inner trigger</TooltipTrigger>
+              <TooltipContent>Inner tip</TooltipContent>
+            </Tooltip>
+          </PopoverContent>
+        </Popover>
+      </TooltipProvider>,
+    );
+    expect(await screen.findByText('Inner tip')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Inner tip')).toBeNull();
+    expect(screen.queryByText('Pop body')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Pop body')).toBeNull();
+  });
+
+  it('an open select inside a popover handles Escape before the popover', async () => {
+    const user = userEvent.setup();
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Pop trigger</PopoverTrigger>
+        <PopoverContent>
+          <span>Pop body</span>
+          <Select
+            items={[
+              { value: 'a', label: 'Option A' },
+              { value: 'b', label: 'Option B' },
+            ]}
+            defaultValue="a">
+            <SelectTrigger aria-label="Choice">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="a">
+                <SelectItemText>Option A</SelectItemText>
+              </SelectItem>
+              <SelectItem value="b">
+                <SelectItemText>Option B</SelectItemText>
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        </PopoverContent>
+      </Popover>,
+    );
+    const choice = await screen.findByLabelText('Choice');
+    await user.click(choice);
+    await waitFor(() =>
+      expect(choice.getAttribute('aria-expanded')).toBe('true'),
+    );
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(choice.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByText('Pop body')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Pop body')).toBeNull();
+  });
+
+  it('respects details.cancel() from onOpenChange', async () => {
+    const user = userEvent.setup();
+    render(
+      <TooltipProvider>
+        <Tooltip defaultOpen onOpenChange={(_, details) => details.cancel()}>
+          <TooltipTrigger>Trigger</TooltipTrigger>
+          <TooltipContent>Tip text</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    );
+    expect(await screen.findByText('Tip text')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Tip text')).toBeTruthy();
+  });
+
+  it('respects details.cancel() when Base UI closes the popover itself', async () => {
+    const user = userEvent.setup();
+    render(
+      <Popover defaultOpen onOpenChange={(_, details) => details.cancel()}>
+        <PopoverTrigger>Pop trigger</PopoverTrigger>
+        <PopoverContent>Pop body</PopoverContent>
+      </Popover>,
+    );
+    expect(await screen.findByText('Pop body')).toBeTruthy();
+
+    await user.click(document.body);
+    await settle();
+    expect(screen.queryByText('Pop body')).toBeTruthy();
+  });
+
+  it('does not swallow Escape for a controlled tooltip nobody can close', async () => {
+    const user = userEvent.setup();
+    const seenAtDocument = vi.fn();
+    document.addEventListener('keydown', seenAtDocument);
+    render(
+      <TooltipProvider>
+        <Tooltip open>
+          <TooltipTrigger>Trigger</TooltipTrigger>
+          <TooltipContent>Tip text</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    );
+    expect(await screen.findByText('Tip text')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    document.removeEventListener('keydown', seenAtDocument);
+    expect(seenAtDocument).toHaveBeenCalled();
+  });
+});
