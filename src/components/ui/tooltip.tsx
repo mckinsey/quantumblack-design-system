@@ -5,10 +5,10 @@ import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
 import {
-  EscapeOwnerProvider,
-  useConsumeEscape,
-  useEscapeOwnerRef,
-} from '@/hooks/use-consume-escape';
+  EscapeDismissRoot,
+  useEscapeDismiss,
+  useEscapePopupRef,
+} from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 type TriggerDomProps = React.ComponentProps<'button'> & {
@@ -114,27 +114,25 @@ function TooltipProvider({
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-  const state = useConsumeEscape(props);
+  const state = useEscapeDismiss(props);
 
   return (
-    <EscapeOwnerProvider value={state.owner}>
+    <EscapeDismissRoot state={state}>
       <TooltipPrimitive.Root
         data-slot="tooltip"
         {...props}
         open={state.open}
         onOpenChange={state.onOpenChange}
       />
-    </EscapeOwnerProvider>
+    </EscapeDismissRoot>
   );
 }
 
 function TooltipTrigger({
   render,
   children,
-  ref,
   ...props
 }: TooltipPrimitive.Trigger.Props) {
-  const triggerRef = useEscapeOwnerRef<HTMLButtonElement>('trigger', ref);
   const resolvedRender = React.useMemo(() => {
     return (
       triggerProps: TriggerDomProps,
@@ -164,7 +162,6 @@ function TooltipTrigger({
   return (
     <TooltipPrimitive.Trigger
       data-slot="tooltip-trigger"
-      ref={triggerRef}
       {...props}
       render={resolvedRender}>
       {render ? children : null}
@@ -186,7 +183,7 @@ function TooltipContent({
     TooltipPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset'
   >) {
-  const popupRef = useEscapeOwnerRef<HTMLDivElement>('popup', ref);
+  const popupRef = useEscapePopupRef<HTMLDivElement>(ref);
   const getTextContent = (node: React.ReactNode): string => {
     if (typeof node === 'string') return node;
     if (typeof node === 'number') return String(node);

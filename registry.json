@@ -17,13 +17,13 @@
       ]
     },
     {
-      "name": "use-consume-escape",
+      "name": "use-escape-layers",
       "type": "registry:hook",
-      "title": "Use Consume Escape",
-      "description": "Makes the first Escape close a tooltip or popover without closing the dialog or sheet around it.",
+      "title": "Use Escape Layers",
+      "description": "Orders Escape across open overlays so the first keystroke closes only the topmost layer, not the dialog or sheet around a tooltip or popover.",
       "files": [
         {
-          "path": "src/hooks/use-consume-escape.tsx",
+          "path": "src/hooks/use-escape-layers.tsx",
           "type": "registry:hook"
         }
       ]
@@ -308,7 +308,8 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/button.json"
+        "__REGISTRY_URL__/r/button.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -327,7 +328,8 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/icon-shell.json"
+        "__REGISTRY_URL__/r/icon-shell.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -352,7 +354,8 @@
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/button.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/icon-shell.json"
+        "__REGISTRY_URL__/r/icon-shell.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -546,7 +549,8 @@
         "__REGISTRY_URL__/r/input-group.json",
         "__REGISTRY_URL__/r/input.json",
         "__REGISTRY_URL__/r/button.json",
-        "__REGISTRY_URL__/r/icon.json"
+        "__REGISTRY_URL__/r/icon.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -580,7 +584,7 @@
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
-        "__REGISTRY_URL__/r/use-consume-escape.json"
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -617,7 +621,8 @@
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
         "__REGISTRY_URL__/r/icon-shell.json",
-        "__REGISTRY_URL__/r/input.json"
+        "__REGISTRY_URL__/r/input.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -670,7 +675,8 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/button.json"
+        "__REGISTRY_URL__/r/button.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -926,7 +932,7 @@
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
-        "__REGISTRY_URL__/r/use-consume-escape.json"
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {

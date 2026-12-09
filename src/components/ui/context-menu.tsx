@@ -5,6 +5,7 @@ import * as React from 'react';
 
 import { Icon } from '@/components/ui/icon';
 import { IconShell } from '@/components/ui/icon-shell';
+import { EscapeLayer } from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 type ContextMenuSize = 'default' | 'lg';
@@ -76,6 +77,7 @@ function ContextMenuContent({
   return (
     <ContextMenuSizeContext.Provider value={size}>
       <ContextMenuPrimitive.Portal>
+        <EscapeLayer />
         <ContextMenuPrimitive.Positioner
           className="isolate z-50 outline-none"
           align={align}

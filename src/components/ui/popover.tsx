@@ -4,38 +4,29 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import {
-  EscapeOwnerProvider,
-  useConsumeEscape,
-  useEscapeOwnerAnchor,
-  useEscapeOwnerRef,
-} from '@/hooks/use-consume-escape';
+  EscapeDismissRoot,
+  useEscapeDismiss,
+  useEscapePopupRef,
+} from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  const state = useConsumeEscape(props);
+  const state = useEscapeDismiss(props);
 
   return (
-    <EscapeOwnerProvider value={state.owner}>
+    <EscapeDismissRoot state={state}>
       <PopoverPrimitive.Root
         data-slot="popover"
         {...props}
         open={state.open}
         onOpenChange={state.onOpenChange}
       />
-    </EscapeOwnerProvider>
+    </EscapeDismissRoot>
   );
 }
 
-function PopoverTrigger({ ref, ...props }: PopoverPrimitive.Trigger.Props) {
-  const triggerRef = useEscapeOwnerRef<HTMLButtonElement>('trigger', ref);
-
-  return (
-    <PopoverPrimitive.Trigger
-      data-slot="popover-trigger"
-      ref={triggerRef}
-      {...props}
-    />
-  );
+function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
+  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
 }
 
 function PopoverContent({
@@ -52,8 +43,7 @@ function PopoverContent({
     PopoverPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
   >) {
-  const popupRef = useEscapeOwnerRef<HTMLDivElement>('popup', ref);
-  useEscapeOwnerAnchor(anchor);
+  const popupRef = useEscapePopupRef<HTMLDivElement>(ref);
 
   return (
     <PopoverPrimitive.Portal>

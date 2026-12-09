@@ -12,6 +12,7 @@ import {
   inputSizeDefinitions,
   inputVariantStyles,
 } from '@/components/ui/input';
+import { EscapeLayer } from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 export type SelectSize = 'sm' | 'default' | 'lg';
@@ -261,6 +262,7 @@ function SelectContent({
 }) {
   return (
     <SelectPrimitive.Portal>
+      <EscapeLayer />
       <SelectPrimitive.Positioner
         sideOffset={sideOffset}
         alignItemWithTrigger={alignItemWithTrigger}
