@@ -160,12 +160,16 @@ function Slider({
   });
   const [isInteracting, setIsInteracting] = React.useState(false);
   const [isHovering, setIsHovering] = React.useState(false);
+  // Escape hides the value tooltip until the next hover or interaction
+  // (WCAG 1.4.13 Dismissible).
+  const [isTooltipDismissed, setIsTooltipDismissed] = React.useState(false);
 
   const startInteraction = React.useCallback(() => {
     if (disabled) {
       return;
     }
 
+    setIsTooltipDismissed(false);
     setIsInteracting(true);
   }, [disabled]);
 
@@ -269,7 +273,16 @@ function Slider({
           {Array.from({ length: thumbCount }, (_, i) => (
             <Tooltip
               key={i}
-              open={showValueTooltip && (isInteracting || isHovering)}>
+              open={
+                showValueTooltip &&
+                !isTooltipDismissed &&
+                (isInteracting || isHovering)
+              }
+              onOpenChange={(next, details) => {
+                if (!next && details.reason === 'escape-key') {
+                  setIsTooltipDismissed(true);
+                }
+              }}>
               <TooltipTrigger
                 render={
                   <SliderPrimitive.Thumb
@@ -281,7 +294,10 @@ function Slider({
                         'outline-stroke-primary outline outline-2 outline-offset-0',
                       isInteracting && 'shadow-elevation-1 transition-none',
                     )}
-                    onPointerEnter={() => setIsHovering(true)}
+                    onPointerEnter={() => {
+                      setIsTooltipDismissed(false);
+                      setIsHovering(true);
+                    }}
                     onPointerLeave={() => setIsHovering(false)}>
                     <div className="bg-fill-active-inverse h-1 w-1 rounded-full" />
                   </SliderPrimitive.Thumb>

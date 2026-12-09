@@ -27,6 +27,7 @@ import {
   SheetDescription,
   SheetTitle,
 } from '@/components/ui/sheet';
+import { Slider } from '@/components/ui/slider';
 import {
   Tooltip,
   TooltipContent,
@@ -307,6 +308,35 @@ describe('Escape layering', () => {
     await user.click(document.body);
     await settle();
     expect(screen.queryByText('Pop body')).toBeTruthy();
+  });
+
+  it('a hovered slider tooltip closes on the first Escape, the dialog on the second', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Panel</DialogTitle>
+          <DialogDescription>desc</DialogDescription>
+          <Slider defaultValue={50} />
+        </DialogContent>
+      </Dialog>,
+    );
+    const thumb = await waitFor(() => {
+      const el = document.querySelector('[data-slot="slider-thumb"]');
+      expect(el).toBeTruthy();
+      return el as Element;
+    });
+    await user.hover(thumb);
+    expect(await screen.findByRole('tooltip')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    expect(screen.queryByText('Panel')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(screen.queryByText('Panel')).toBeNull();
   });
 
   it('does not swallow Escape for a controlled tooltip nobody can close', async () => {
