@@ -4,6 +4,11 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
+import {
+  CloseOnHideProvider,
+  useOverlayRootState,
+  usePopupActivityRef,
+} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 type TriggerDomProps = React.ComponentProps<'button'> & {
@@ -109,7 +114,17 @@ function TooltipProvider({
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
+  const state = useOverlayRootState(props);
+  return (
+    <CloseOnHideProvider value={state.close}>
+      <TooltipPrimitive.Root
+        data-slot="tooltip"
+        {...props}
+        open={state.open}
+        onOpenChange={state.onOpenChange}
+      />
+    </CloseOnHideProvider>
+  );
 }
 
 function TooltipTrigger({
@@ -160,6 +175,7 @@ function TooltipContent({
   align = 'center',
   alignOffset = 0,
   children,
+  ref,
   ...props
 }: TooltipPrimitive.Popup.Props &
   Pick<
@@ -182,6 +198,7 @@ function TooltipContent({
     return '';
   };
 
+  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   const textContent = getTextContent(children);
   const estimatedCharsPerLine = 35;
   const isMultiLine = textContent.length > estimatedCharsPerLine;
@@ -197,6 +214,7 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           role="tooltip"
           data-slot="tooltip-content"
+          ref={popupRef}
           className={cn(
             'bg-fill-primary text-fg-primary-inverse paragraph-small-primary shadow-elevation-1 z-50 w-fit min-w-9 origin-(--transform-origin) rounded-none text-balance',
             isMultiLine ? 'max-w-[220px] p-2' : 'max-w-[140px] p-1',

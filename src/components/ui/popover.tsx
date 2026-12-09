@@ -3,52 +3,29 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
+import {
+  CloseOnHideProvider,
+  useOverlayRootState,
+  usePopupActivityRef,
+} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
-type PopoverAnchorContextValue = {
-  anchorRef: React.RefObject<HTMLElement | null> | null;
-  setAnchorRef: (ref: React.RefObject<HTMLElement | null> | null) => void;
-};
-
-const PopoverAnchorContext = React.createContext<PopoverAnchorContextValue>({
-  anchorRef: null,
-  setAnchorRef: () => {},
-});
-
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  const [anchorRef, setAnchorRef] =
-    React.useState<React.RefObject<HTMLElement | null> | null>(null);
-  const ctx = React.useMemo(() => ({ anchorRef, setAnchorRef }), [anchorRef]);
-
+  const state = useOverlayRootState(props);
   return (
-    <PopoverAnchorContext.Provider value={ctx}>
-      <PopoverPrimitive.Root data-slot="popover" {...props} />
-    </PopoverAnchorContext.Provider>
+    <CloseOnHideProvider value={state.close}>
+      <PopoverPrimitive.Root
+        data-slot="popover"
+        {...props}
+        open={state.open}
+        onOpenChange={state.onOpenChange}
+      />
+    </CloseOnHideProvider>
   );
 }
 
 function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
-}
-
-function PopoverAnchor({ className, ...props }: React.ComponentProps<'div'>) {
-  const { setAnchorRef } = React.useContext(PopoverAnchorContext);
-  const ref = React.useRef<HTMLDivElement>(null);
-
-  React.useLayoutEffect(() => {
-    setAnchorRef(ref);
-
-    return () => setAnchorRef(null);
-  }, [setAnchorRef]);
-
-  return (
-    <div
-      ref={ref}
-      data-slot="popover-anchor"
-      className={cn(className)}
-      {...props}
-    />
-  );
 }
 
 function PopoverContent({
@@ -57,17 +34,15 @@ function PopoverContent({
   alignOffset = 0,
   side = 'bottom',
   sideOffset = 4,
-  anchor: anchorProp,
+  anchor,
+  ref,
   ...props
 }: PopoverPrimitive.Popup.Props &
   Pick<
     PopoverPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
   >) {
-  const { anchorRef: contextAnchorRef } =
-    React.useContext(PopoverAnchorContext);
-  const anchor = anchorProp ?? contextAnchorRef ?? undefined;
-
+  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
@@ -79,6 +54,7 @@ function PopoverContent({
         className="isolate z-50">
         <PopoverPrimitive.Popup
           data-slot="popover-content"
+          ref={popupRef}
           className={cn(
             'bg-fill-onsurface-ui-1 text-fg-primary shadow-elevation-2',
             'z-50 flex w-[280px] max-w-[calc(100vw-2rem)] origin-(--transform-origin) flex-col gap-0 pb-5 outline-hidden duration-100',
@@ -165,7 +141,6 @@ function PopoverFooter({ className, ...props }: React.ComponentProps<'div'>) {
 
 export {
   Popover,
-  PopoverAnchor,
   PopoverBody,
   PopoverContent,
   PopoverDescription,
