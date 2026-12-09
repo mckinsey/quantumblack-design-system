@@ -228,7 +228,6 @@ describe('layers opened after a lingering tooltip', () => {
     );
   }
 
-  // Open the layer from the keyboard so the pointer stays on the tooltip.
   async function openLayerKeepingTooltip(
     user: ReturnType<typeof userEvent.setup>,
   ) {
@@ -484,7 +483,6 @@ describe('event contract', () => {
   });
 
   it('ignores an Escape that something earlier already handled', async () => {
-    // Registered before the tooltip opens, so it runs before the layer does.
     const prevent = (event: Event) => event.preventDefault();
     window.addEventListener('keydown', prevent, true);
     const { seen, stop } = await openPageTooltip();
@@ -523,5 +521,105 @@ describe('slider tooltip', () => {
     await user.unhover(thumb);
     await user.hover(thumb);
     expect(await screen.findByRole('tooltip')).toBeTruthy();
+  });
+});
+
+describe('layer rank follows the latest open', () => {
+  it('a select reopened after a tooltip opened closes before that tooltip', async () => {
+    const user = userEvent.setup();
+    render(
+      <TooltipProvider>
+        {panels.dialog(
+          <>
+            <Select
+              items={[
+                { value: 'a', label: 'Option A' },
+                { value: 'b', label: 'Option B' },
+              ]}
+              defaultValue="a">
+              <SelectTrigger aria-label="Choice">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="a">
+                  <SelectItemText>Option A</SelectItemText>
+                </SelectItem>
+                <SelectItem value="b">
+                  <SelectItemText>Option B</SelectItemText>
+                </SelectItem>
+              </SelectContent>
+            </Select>
+            <Tooltip>
+              <TooltipTrigger>Tip trigger</TooltipTrigger>
+              <TooltipContent>Tip text</TooltipContent>
+            </Tooltip>
+          </>,
+        )}
+      </TooltipProvider>,
+    );
+    await screen.findByText('Panel');
+    await settle();
+    const choice = screen.getByLabelText('Choice');
+    await act(async () => {
+      choice.focus();
+    });
+
+    // Open and close the select. Base UI keeps its popup mounted afterwards.
+    await user.keyboard('{Enter}');
+    await settle();
+    expect(choice.getAttribute('aria-expanded')).toBe('true');
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(choice.getAttribute('aria-expanded')).toBe('false');
+
+    // A tooltip opens while the select is closed, then the select reopens.
+    await user.hover(screen.getByText('Tip trigger'));
+    expect(await screen.findByText('Tip text')).toBeTruthy();
+    await act(async () => {
+      choice.focus();
+    });
+    await user.keyboard('{Enter}');
+    await settle();
+    expect(choice.getAttribute('aria-expanded')).toBe('true');
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(choice.getAttribute('aria-expanded')).toBe('false');
+    expect(present('Tip text')).toBe(true);
+    expect(present('Panel')).toBe(true);
+  });
+});
+
+describe('focused trigger', () => {
+  it('lets an Escape handler on the trigger run before the tooltip closes', async () => {
+    const user = userEvent.setup();
+    const onCancelEdit = vi.fn();
+    render(
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <input
+                aria-label="Name"
+                onKeyDown={event => {
+                  if (event.key === 'Escape') onCancelEdit();
+                }}
+              />
+            }
+          />
+          <TooltipContent>Tip text</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    );
+    const input = screen.getByLabelText('Name');
+    await user.hover(input);
+    expect(await screen.findByText('Tip text')).toBeTruthy();
+    await act(async () => {
+      input.focus();
+    });
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(onCancelEdit).toHaveBeenCalledTimes(1);
   });
 });

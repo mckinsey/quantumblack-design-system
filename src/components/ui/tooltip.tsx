@@ -7,7 +7,7 @@ import * as React from 'react';
 import {
   EscapeDismissRoot,
   useEscapeDismiss,
-  useEscapePopupRef,
+  useEscapeRef,
 } from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
@@ -131,8 +131,10 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
 function TooltipTrigger({
   render,
   children,
+  ref,
   ...props
 }: TooltipPrimitive.Trigger.Props) {
+  const triggerRef = useEscapeRef<HTMLButtonElement>('trigger', ref);
   const resolvedRender = React.useMemo(() => {
     return (
       triggerProps: TriggerDomProps,
@@ -162,6 +164,7 @@ function TooltipTrigger({
   return (
     <TooltipPrimitive.Trigger
       data-slot="tooltip-trigger"
+      ref={triggerRef}
       {...props}
       render={resolvedRender}>
       {render ? children : null}
@@ -183,7 +186,7 @@ function TooltipContent({
     TooltipPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset'
   >) {
-  const popupRef = useEscapePopupRef<HTMLDivElement>(ref);
+  const popupRef = useEscapeRef<HTMLDivElement>('popup', ref);
   const getTextContent = (node: React.ReactNode): string => {
     if (typeof node === 'string') return node;
     if (typeof node === 'number') return String(node);

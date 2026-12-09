@@ -160,8 +160,6 @@ function Slider({
   });
   const [isInteracting, setIsInteracting] = React.useState(false);
   const [isHovering, setIsHovering] = React.useState(false);
-  // Escape hides the value tooltip until the next hover or interaction
-  // (WCAG 1.4.13 Dismissible).
   const [isTooltipDismissed, setIsTooltipDismissed] = React.useState(false);
 
   const startInteraction = React.useCallback(() => {

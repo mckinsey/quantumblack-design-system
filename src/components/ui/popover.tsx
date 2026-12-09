@@ -6,7 +6,7 @@ import * as React from 'react';
 import {
   EscapeDismissRoot,
   useEscapeDismiss,
-  useEscapePopupRef,
+  useEscapeRef,
 } from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
@@ -25,8 +25,16 @@ function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   );
 }
 
-function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
+function PopoverTrigger({ ref, ...props }: PopoverPrimitive.Trigger.Props) {
+  const triggerRef = useEscapeRef<HTMLButtonElement>('trigger', ref);
+
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot="popover-trigger"
+      ref={triggerRef}
+      {...props}
+    />
+  );
 }
 
 function PopoverContent({
@@ -43,7 +51,7 @@ function PopoverContent({
     PopoverPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
   >) {
-  const popupRef = useEscapePopupRef<HTMLDivElement>(ref);
+  const popupRef = useEscapeRef<HTMLDivElement>('popup', ref);
 
   return (
     <PopoverPrimitive.Portal>

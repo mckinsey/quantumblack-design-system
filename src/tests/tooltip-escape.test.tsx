@@ -92,7 +92,6 @@ describe.each(Object.entries(containers))(
     it('first Esc closes only a hover-opened tooltip, second closes the panel', async () => {
       const user = userEvent.setup();
       render(ui());
-      // Focus stays on another control in the panel; tooltip opens by hover.
       await screen.findByText('Panel');
       await act(async () => {
         screen.getByText('Other').focus();
@@ -114,7 +113,7 @@ describe.each(Object.entries(containers))(
       const user = userEvent.setup();
       render(ui());
       await screen.findByText('Panel');
-      await settle(); // let the panel finish its own initial focus
+      await settle();
       for (let i = 0; i < 5; i++) {
         if (document.activeElement?.textContent === 'Trigger') break;
         await user.tab();
@@ -173,7 +172,7 @@ describe.each(Object.entries(popoverContainers))(
       const user = userEvent.setup();
       render(ui(how === 'hover'));
       await screen.findByText('Panel');
-      await settle(); // let the panel finish its own initial focus
+      await settle();
       await act(async () => {
         screen.getByText('Other').focus();
       });
@@ -181,7 +180,7 @@ describe.each(Object.entries(popoverContainers))(
       if (how === 'hover') await user.hover(trigger);
       else await user.click(trigger);
       expect(await screen.findByText('Pop body')).toBeTruthy();
-      await settle(); // let the popover finish moving focus before we move it
+      await settle();
       return user;
     };
 
