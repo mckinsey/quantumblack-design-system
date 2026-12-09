@@ -5,25 +5,10 @@ import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
-import {
-  CloseOnHideProvider,
-  useOverlayRootState,
-  usePopupActivityRef,
-} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
-  const state = useOverlayRootState(props);
-  return (
-    <CloseOnHideProvider value={state.close}>
-      <SheetPrimitive.Root
-        data-slot="sheet"
-        {...props}
-        open={state.open}
-        onOpenChange={state.onOpenChange}
-      />
-    </CloseOnHideProvider>
-  );
+  return <SheetPrimitive.Root data-slot="sheet" {...props} />;
 }
 
 function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
@@ -57,19 +42,16 @@ function SheetContent({
   children,
   side = 'right',
   showCloseButton = true,
-  ref,
   ...props
 }: SheetPrimitive.Popup.Props & {
   side?: 'top' | 'right' | 'bottom' | 'left';
   showCloseButton?: boolean;
 }) {
-  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   return (
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
-        ref={popupRef}
         data-side={side}
         className={cn(
           'bg-surface-primary text-fg-primary paragraph-regular-primary shadow-elevation-2 fixed z-50 flex flex-col gap-4 bg-clip-padding transition duration-200 ease-in-out outline-none',

@@ -6,11 +6,6 @@ import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
-import {
-  CloseOnHideProvider,
-  useOverlayRootState,
-  usePopupActivityRef,
-} from '@/hooks/use-close-on-activity-hide';
 import { cn } from '@/lib/utils';
 
 export type DialogSize = 'xs' | 'sm' | 'default' | 'lg';
@@ -48,17 +43,7 @@ const dialogDescriptionPb =
   'group-data-[size=xs]/dialog:pb-4 group-data-[size=sm]/dialog:pb-6 group-data-[size=default]/dialog:pb-6 group-data-[size=lg]/dialog:pb-6';
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  const state = useOverlayRootState(props);
-  return (
-    <CloseOnHideProvider value={state.close}>
-      <DialogPrimitive.Root
-        data-slot="dialog"
-        {...props}
-        open={state.open}
-        onOpenChange={state.onOpenChange}
-      />
-    </CloseOnHideProvider>
-  );
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
@@ -92,24 +77,27 @@ function DialogOverlay({
   );
 }
 
+type DialogContentProps = DialogPrimitive.Popup.Props & {
+  size?: DialogSize;
+  /**
+   * Top-right ghost close control. Off by default; use DialogClose in DialogFooter (see examples).
+   * @default false
+   */
+  showCloseButton?: boolean;
+};
+
 function DialogContent({
   className,
   children,
   size = 'default',
   showCloseButton = false,
-  ref,
   ...props
-}: DialogPrimitive.Popup.Props & {
-  size?: DialogSize;
-  showCloseButton?: boolean;
-}) {
-  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
+}: DialogContentProps) {
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
-        ref={popupRef}
         data-size={size}
         className={cn(dialogContentVariants({ size }), className)}
         {...props}>

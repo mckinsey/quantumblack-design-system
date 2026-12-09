@@ -3,26 +3,19 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
-import {
-  CloseOnHideProvider,
-  useOverlayRootState,
-  usePopupActivityRef,
-} from '@/hooks/use-close-on-activity-hide';
 import { useConsumeEscape } from '@/hooks/use-consume-escape';
 import { cn } from '@/lib/utils';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  const state = useOverlayRootState(props);
-  useConsumeEscape(state.open, state.close);
+  const state = useConsumeEscape(props);
+
   return (
-    <CloseOnHideProvider value={state.close}>
-      <PopoverPrimitive.Root
-        data-slot="popover"
-        {...props}
-        open={state.open}
-        onOpenChange={state.onOpenChange}
-      />
-    </CloseOnHideProvider>
+    <PopoverPrimitive.Root
+      data-slot="popover"
+      {...props}
+      open={state.open}
+      onOpenChange={state.onOpenChange}
+    />
   );
 }
 
@@ -37,14 +30,12 @@ function PopoverContent({
   side = 'bottom',
   sideOffset = 4,
   anchor,
-  ref,
   ...props
 }: PopoverPrimitive.Popup.Props &
   Pick<
     PopoverPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
   >) {
-  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
@@ -56,7 +47,6 @@ function PopoverContent({
         className="isolate z-50">
         <PopoverPrimitive.Popup
           data-slot="popover-content"
-          ref={popupRef}
           className={cn(
             'bg-fill-onsurface-ui-1 text-fg-primary shadow-elevation-2',
             'z-50 flex w-[280px] max-w-[calc(100vw-2rem)] origin-(--transform-origin) flex-col gap-0 pb-5 outline-hidden duration-100',
