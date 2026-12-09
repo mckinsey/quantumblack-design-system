@@ -4,7 +4,6 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
-import { useConsumeEscape } from '@/hooks/use-consume-escape';
 import { cn } from '@/lib/utils';
 
 type TriggerDomProps = React.ComponentProps<'button'> & {
@@ -110,16 +109,7 @@ function TooltipProvider({
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-  const state = useConsumeEscape(props);
-
-  return (
-    <TooltipPrimitive.Root
-      data-slot="tooltip"
-      {...props}
-      open={state.open}
-      onOpenChange={state.onOpenChange}
-    />
-  );
+  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
 }
 
 function TooltipTrigger({

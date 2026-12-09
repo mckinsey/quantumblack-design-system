@@ -3,20 +3,10 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
-import { useConsumeEscape } from '@/hooks/use-consume-escape';
 import { cn } from '@/lib/utils';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  const state = useConsumeEscape(props);
-
-  return (
-    <PopoverPrimitive.Root
-      data-slot="popover"
-      {...props}
-      open={state.open}
-      onOpenChange={state.onOpenChange}
-    />
-  );
+  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
 function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
