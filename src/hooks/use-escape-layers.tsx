@@ -11,7 +11,33 @@ type Layer = {
 const layers: Layer[] = [];
 let lastOrder = 0;
 
-const nextOrder = () => ++lastOrder;
+// Orders handed out during the current task, cleared once it ends.
+let taskOrders: number[] = [];
+let taskResetScheduled = false;
+
+const nextOrder = () => {
+  const order = ++lastOrder;
+  taskOrders.push(order);
+
+  if (!taskResetScheduled) {
+    taskResetScheduled = true;
+    setTimeout(() => {
+      taskOrders = [];
+      taskResetScheduled = false;
+    }, 0);
+  }
+
+  return order;
+};
+
+// A popup that reopens ranks below the layers that mounted in the same task:
+// they render inside it, so they belong above it, but their order was handed
+// out during render, before the DOM change that tells us it reopened.
+const reopenOrder = (current: number) => {
+  const mounted = taskOrders.filter(order => order !== current);
+
+  return mounted.length ? Math.min(...mounted) - 0.5 : nextOrder();
+};
 
 function onKeyDown(event: KeyboardEvent) {
   if (event.key !== 'Escape' || event.defaultPrevented) return;
@@ -68,7 +94,7 @@ function EscapeLayer({
     const observer = new MutationObserver(() => {
       const isOpen = layer.isOpen?.() ?? true;
       if (isOpen && !wasOpen) {
-        layer.order = nextOrder();
+        layer.order = reopenOrder(layer.order);
         sortLayers();
       }
       wasOpen = isOpen;

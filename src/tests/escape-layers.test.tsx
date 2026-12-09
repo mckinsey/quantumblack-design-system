@@ -590,6 +590,82 @@ describe('layer rank follows the latest open', () => {
   });
 });
 
+describe('a popup reopened with a tooltip inside it', () => {
+  it('closes the tooltip mounted by the reopen before the select itself', async () => {
+    function Page() {
+      const [showTip, setShowTip] = useState(false);
+
+      return (
+        <TooltipProvider>
+          {panels.dialog(
+            <Select
+              items={[
+                { value: 'a', label: 'Option A' },
+                { value: 'b', label: 'Option B' },
+              ]}
+              defaultValue="a"
+              onOpenChange={setShowTip}>
+              <SelectTrigger aria-label="Choice">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="a">
+                  <SelectItemText>Option A</SelectItemText>
+                </SelectItem>
+                {showTip && (
+                  <Tooltip defaultOpen>
+                    <TooltipTrigger>Tip trigger</TooltipTrigger>
+                    <TooltipContent>Tip text</TooltipContent>
+                  </Tooltip>
+                )}
+              </SelectContent>
+            </Select>,
+          )}
+        </TooltipProvider>
+      );
+    }
+
+    const user = userEvent.setup();
+    render(<Page />);
+    await screen.findByText('Panel');
+    await settle();
+    const choice = screen.getByLabelText('Choice');
+    await act(async () => {
+      choice.focus();
+    });
+
+    // First open mounts the tooltip. Closing unmounts it; the popup stays.
+    await user.keyboard('{Enter}');
+    await settle();
+    for (
+      let i = 0;
+      i < 2 && choice.getAttribute('aria-expanded') === 'true';
+      i++
+    ) {
+      await user.keyboard('{Escape}');
+      await settle();
+    }
+    expect(choice.getAttribute('aria-expanded')).toBe('false');
+    expect(present('Tip text')).toBe(false);
+
+    // Reopening mounts a default-open tooltip in the same commit.
+    await user.keyboard('{Enter}');
+    await settle();
+    expect(choice.getAttribute('aria-expanded')).toBe('true');
+    expect(present('Tip text')).toBe(true);
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(present('Tip text')).toBe(false);
+    expect(choice.getAttribute('aria-expanded')).toBe('true');
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(choice.getAttribute('aria-expanded')).toBe('false');
+    expect(present('Panel')).toBe(true);
+  });
+});
+
 describe('focused trigger', () => {
   it('lets an Escape handler on the trigger run before the tooltip closes', async () => {
     const user = userEvent.setup();
