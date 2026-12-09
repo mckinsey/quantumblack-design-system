@@ -86,6 +86,7 @@ export const sectionItems = [
   { title: 'Components', path: '/components' },
   { title: 'Tokens', path: '/tokens' },
   { title: 'Installation', path: '/installation' },
+  { title: 'Changelog', path: '/changelog' },
   { title: 'Playground', path: '/playground' },
 ];
 
