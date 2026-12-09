@@ -8,10 +8,12 @@ import {
   useOverlayRootState,
   usePopupActivityRef,
 } from '@/hooks/use-close-on-activity-hide';
+import { useConsumeEscape } from '@/hooks/use-consume-escape';
 import { cn } from '@/lib/utils';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   const state = useOverlayRootState(props);
+  useConsumeEscape(state.open, state.close);
   return (
     <CloseOnHideProvider value={state.close}>
       <PopoverPrimitive.Root
