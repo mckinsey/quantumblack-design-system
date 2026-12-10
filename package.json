@@ -68,7 +68,7 @@
     "@babel/parser": "^7.25.3",
     "@babel/traverse": "^7.25.3",
     "@babel/types": "^7.25.2",
-    "@figma/code-connect": "^1.4.9",
+    "@figma/code-connect": "^2.1.1",
     "@playwright/test": "^1.62.0",
     "@tailwindcss/postcss": "^4.1.11",
     "@testing-library/dom": "^10.4.0",
