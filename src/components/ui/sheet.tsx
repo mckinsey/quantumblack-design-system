@@ -5,6 +5,7 @@ import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { EscapeLayer } from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
@@ -49,6 +50,7 @@ function SheetContent({
 }) {
   return (
     <SheetPortal>
+      <EscapeLayer />
       <SheetOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
