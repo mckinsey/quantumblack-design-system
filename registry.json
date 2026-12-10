@@ -17,6 +17,18 @@
       ]
     },
     {
+      "name": "use-escape-layers",
+      "type": "registry:hook",
+      "title": "Use Escape Layers",
+      "description": "Orders Escape across open overlays so the first keystroke closes only the topmost layer, not the dialog or sheet around a tooltip or popover.",
+      "files": [
+        {
+          "path": "src/hooks/use-escape-layers.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -296,7 +308,8 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/button.json"
+        "__REGISTRY_URL__/r/button.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -315,7 +328,8 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/icon-shell.json"
+        "__REGISTRY_URL__/r/icon-shell.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -340,7 +354,8 @@
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/button.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/icon-shell.json"
+        "__REGISTRY_URL__/r/icon-shell.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -534,7 +549,8 @@
         "__REGISTRY_URL__/r/input-group.json",
         "__REGISTRY_URL__/r/input.json",
         "__REGISTRY_URL__/r/button.json",
-        "__REGISTRY_URL__/r/icon.json"
+        "__REGISTRY_URL__/r/icon.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -567,7 +583,8 @@
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
-        "__REGISTRY_URL__/r/utils.json"
+        "__REGISTRY_URL__/r/utils.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -604,7 +621,8 @@
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
         "__REGISTRY_URL__/r/icon-shell.json",
-        "__REGISTRY_URL__/r/input.json"
+        "__REGISTRY_URL__/r/input.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -657,7 +675,8 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/button.json"
+        "__REGISTRY_URL__/r/button.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -912,7 +931,8 @@
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
-        "__REGISTRY_URL__/r/utils.json"
+        "__REGISTRY_URL__/r/utils.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
