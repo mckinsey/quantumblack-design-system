@@ -64,6 +64,15 @@ Contributions welcome. Before opening an issue or pull request, read the [Code o
 Security is very important for QuantumBlack Design System and its community.
 Find out how to submit a report from [SECURITY.md](./SECURITY.md).
 
+## Credits
+
+Thanks to earlier teammates who helped shape this design system:
+
+- [Ben Kelly](https://github.com/BenKellySoftware)
+- [Harshika Jain](https://www.linkedin.com/in/harshikajain/)
+- [John Law-Lund](https://github.com/johnlawlundqb)
+- [Bhavna Jain](https://github.com/bhavnaMck)
+
 ## License
 
 Licensed under the Apache License, Version 2.0. See [LICENSE.txt](LICENSE.txt) for the full text.
