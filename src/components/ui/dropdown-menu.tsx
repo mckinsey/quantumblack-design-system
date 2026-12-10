@@ -5,6 +5,7 @@ import * as React from 'react';
 
 import { Icon } from '@/components/ui/icon';
 import { IconShell } from '@/components/ui/icon-shell';
+import { EscapeLayer } from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 type DropdownMenuSize = 'default' | 'lg';
@@ -66,6 +67,7 @@ function DropdownMenuContent({
   return (
     <DropdownMenuSizeContext.Provider value={size}>
       <MenuPrimitive.Portal>
+        <EscapeLayer />
         <MenuPrimitive.Positioner
           className="isolate z-50 outline-none"
           align={align}
