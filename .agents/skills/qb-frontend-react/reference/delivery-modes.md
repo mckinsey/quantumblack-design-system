@@ -46,6 +46,10 @@ Greenfield that should feel like an existing product: `mode: "greenfield"`, add 
 
 Scaffold with the design system's setup script — do not hand-roll. The script and how to run it come from the active design-system skill (QBDS: [`qbds-library` § Scaffold](../../qbds-library/SKILL.md#scaffold)). Default to a client-side Vite SPA unless the brief says Next / SSR.
 
+**No setup script** (any design system other than QBDS): use the framework's own starter (`npm create vite@latest` with the `react-ts` template, or `create-next-app` for Next / SSR), then add the design system the way its docs say. Do not hand-write what the starter or the design system's CLI generates. Run any design-system init command (for example `shadcn init`) **before** adding components, and check that the build passes before moving on.
+
+**Target folder already has files** (for example `spec/` or `.agents/`): starters and setup scripts reject a non-empty folder. Scaffold into a temporary sibling folder, then copy the result into `targets` without overwriting existing files, and delete the temporary folder.
+
 ## How the mode shapes later stages
 
 | Stage        | `greenfield`                                                                      | `pages`                                                                                                                                | `feature`                                                            |
