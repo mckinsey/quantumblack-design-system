@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { inputVariantStyles } from '@/components/ui/input';
 import { InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
+import { EscapeLayer } from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 // Defer border/bg/focus-ring/rounding/padding to the InputGroup wrapper
@@ -146,6 +147,7 @@ function ComboboxContent({
 
   return (
     <ComboboxPrimitive.Portal>
+      <EscapeLayer />
       <ComboboxPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
