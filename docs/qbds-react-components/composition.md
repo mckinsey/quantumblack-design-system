@@ -7,11 +7,20 @@ QBDS binding for step `api` (parts). Generic rules: [react-components/compositio
 - Map each Figma axis to: **prop | child | demo-only | no export**
 - Do not write files until prop table + part list are both shown
 
-**Export decision tree**
+**Baseline**
 
-1. Closest shadcn sibling already exposes this region (`Header`, `Footer`, `Title`, `Content`, …)? → slot content = `children` of that part. No new export.
-2. Distinct consumer primitive with its own props or behaviour (`CardMedia`, `AlertIcon`, …)? → named export + demo example + test.
-3. Figma group frame, auto-layout wrapper, or slot container with no standalone meaning? → no export. Style via parent part or demo markup.
+- Start from the closest shadcn component's parts, with the same names and nesting. Slot content is `children` of the existing part.
+- Extra parts are added deliberately (below). An extra part is a composition element a consumer places and builds on, not a prop or a boolean.
+
+**Adding a part** — run in order, stop at the first that applies
+
+1. A consumer can build it from existing parts, their own markup and `className`? → **no new part.** This covers Figma group frames, auto-layout wrappers, spacing containers and slot containers with no standalone meaning. Style via the parent part or demo markup.
+2. It needs more than markup → add a named part. "More than markup" means one of:
+   - it owns behaviour or accessibility wiring (`aria-*`, keyboard, focus)
+   - it shares context with its parent or siblings
+   - it is a repeating region whose styling is coordinated with the parent through group selectors
+3. Keep each part minimal: one element, takes `className` and `children`, no content props, styling inherited from the parent via group selectors or context.
+4. Record every extra part in the api_gate table with its reason. No reason → drop it. Each extra part also gets a demo example and a test.
 
 **Other rules**
 

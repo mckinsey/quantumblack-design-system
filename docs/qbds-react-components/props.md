@@ -2,8 +2,22 @@
 
 QBDS binding for step `api`. Generic rules: [react-components/props.md](../react-components/props.md). Parts/slots → [composition.md](./composition.md).
 
-- Prefer shadcn prop names
-- Small API — don't mirror every Figma boolean
+The API has two parts: **composition** (the parts a consumer assembles) and **props** (for each part). Both start from shadcn and grow only deliberately.
+
+**Baseline**
+
+- Start from the closest shadcn component's props, names and defaults. Pass-through props (`className`, `children`, DOM and Base UI props) come with it.
+- Prefer shadcn prop names. Never use Figma property names in code, demos, or Code Connect.
+
+**Adding a prop** — run in order, stop at the first that applies
+
+1. A consumer can get it by passing `className` (Tailwind utilities, `data-*` or `group-*` selectors)? → **no prop.**
+2. It needs more than a class → a prop is allowed. "More than a class" means one of:
+   - behaviour or state logic (controlled/uncontrolled value, selection, expansion)
+   - accessibility wiring (roles, `aria-*`, keyboard handling)
+   - one choice that restyles several descendants in coordination (`size`, `variant`), done with group selectors or context
+   - a non-trivial token mapping that a single class cannot express
+3. Record every extra prop in the api_gate table with its reason. No reason → drop it.
 
 **Size**
 
@@ -22,3 +36,4 @@ QBDS binding for step `api`. Generic rules: [react-components/props.md](../react
 - Icons → child or named part
 - Slots → children or sub-components
 - Interaction states → CSS / `data-state` (except `disabled`)
+- Anything a `className` already covers (spacing, width, one-off colours, alignment)
