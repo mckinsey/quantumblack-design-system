@@ -63,7 +63,7 @@ export function SheetSide() {
           <SheetTrigger render={<Button variant="outline" />}>
             {side.charAt(0).toUpperCase() + side.slice(1)}
           </SheetTrigger>
-          <SheetContent side={side}>
+          <SheetContent side={side} className="max-h-dvh">
             <SheetHeader>
               <SheetTitle>Edit profile</SheetTitle>
               <SheetDescription>
@@ -71,7 +71,7 @@ export function SheetSide() {
                 done.
               </SheetDescription>
             </SheetHeader>
-            <div className="overflow-y-auto px-4 text-sm">
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 text-sm">
               {Array.from({ length: side === 'top' ? 2 : 6 }, (_, i) => (
                 <p key={i} className="mb-4 leading-normal">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
