@@ -52,9 +52,9 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
-    "react": "19.2.8",
+    "react": "19.3.1",
     "react-day-picker": "^9.11.1",
-    "react-dom": "19.2.8",
+    "react-dom": "19.3.1",
     "react-hook-form": "^7.60.0",
     "react-markdown": "^10.1.0",
     "react-router": "^8.3.0",
@@ -80,8 +80,8 @@
     "@types/babel__traverse": "^7.28.0",
     "@types/jsdom": "^21.1.7",
     "@types/node": "^22.16.3",
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react-swc": "^4.3.1",
     "concurrently": "^9.2.5",
     "eslint": "^9.37.0",
@@ -111,8 +111,8 @@
   },
   "overrides": {
     "react-is": "^19.0.0-rc-69d4b800-20241021",
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "lodash": ">=4.18.0",
     "lodash-es": ">=4.18.0"
   }

@@ -6,6 +6,7 @@ import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { EscapeLayer } from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 export type DialogSize = 'xs' | 'sm' | 'default' | 'lg';
@@ -95,6 +96,7 @@ function DialogContent({
 }: DialogContentProps) {
   return (
     <DialogPortal>
+      <EscapeLayer />
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
