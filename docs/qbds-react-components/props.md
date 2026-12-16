@@ -7,7 +7,7 @@ The API has two parts: **composition** (the parts a consumer assembles) and **pr
 **Baseline**
 
 - Start from the closest shadcn component's props, names and defaults. Pass-through props (`className`, `children`, DOM and Base UI props) come with it.
-- Prefer shadcn prop names. Never use Figma property names in code, demos, or Code Connect.
+- Prefer shadcn prop names. Never use Figma property names in public React props or emitted JSX. Code Connect templates may read Figma property names (e.g. `getBoolean('hasLeadingIcon')`) to map them to children or props.
 
 **Adding a prop** — run in order, stop at the first that applies
 
@@ -24,7 +24,7 @@ The API has two parts: **composition** (the parts a consumer assembles) and **pr
 - React sizes: `xxs`, `xs`, `sm`, `md`, `default`, `lg`, `xl`
 - Ship the subset the Figma set lists — map to the closest React size above
 - Common Figma → React: `reg` → `default`, `xlg` → `xl`, `xxsm` → `xxs`, `xsm` → `xs`
-- Never use Figma size names in code, demos, or Code Connect
+- Never use Figma size names in public React props or emitted JSX; Code Connect may read them to map to React sizes
 
 **Variant**
 
