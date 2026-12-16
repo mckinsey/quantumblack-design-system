@@ -51,7 +51,10 @@ const COMPONENT_GROUPS: { label: string; names: string[] }[] = [
     label: 'Menus',
     names: ['context-menu', 'dropdown-menu'],
   },
-  { label: 'Overlay', names: ['dialog', 'popover', 'sonner', 'tooltip'] },
+  {
+    label: 'Overlay',
+    names: ['dialog', 'popover', 'sheet', 'sonner', 'tooltip'],
+  },
   { label: 'Tables', names: ['table', 'data-table'] },
 ];
 
