@@ -55,7 +55,6 @@ const HIDDEN_IN_UI = new Set([
   'label',
   'scroll-area',
   'separator',
-  'sheet',
   'skeleton',
   'time-input',
 ]);
