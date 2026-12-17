@@ -16,7 +16,11 @@ Design-system specifics (component registry, theming, missing components, instal
    New `delivery.targets` folder → design-system scaffold script ([delivery-modes.md](delivery-modes.md); QBDS: [`qbds-library` § Scaffold](../../qbds-library/SKILL.md#scaffold)). Do not hand-roll.  
    Scripts reject any existing path. If the target already exists but is empty: from its parent run `rmdir <folder>` and proceed only if that succeeds (non-empty stays protected).
 
-2. **Wire the design system** — theme CSS, config, dark/light default, partial-install steps. QBDS: [registry.md](../../qbds-library/reference/registry.md).
+2. **Wire the design system** — theme CSS, config, dark/light default, partial-install steps. QBDS: [registry.md](../../qbds-library/reference/registry.md). Any other design system, follow its own setup docs for what applies to it:
+   - Providers and theme at the app root (for example MUI `ThemeProvider` + `CssBaseline`, plus a date adapter where date pickers are used).
+   - Its stylesheet or token setup (for example shadcn: `shadcn init` first, which writes the theme variables, the `cn` helper and the path alias).
+   - The path alias in both the bundler config and `tsconfig`.
+   - A passing `build` (type-check included) before assembling any UI.
 
 3. **Install from the plan** — Only `ui_structure.installs` (already checked in stage 3). Use the design system’s install command; a missing name uses the documented fallback. Never invent component names. QBDS: [registry.md](../../qbds-library/reference/registry.md).
 
