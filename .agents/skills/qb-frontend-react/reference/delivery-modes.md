@@ -44,7 +44,7 @@ Greenfield that should feel like an existing product: `mode: "greenfield"`, add 
 
 ## New app folder
 
-Scaffold with the design system's setup script — do not hand-roll. The script and how to run it come from the active design-system skill (QBDS: [`qbds-library` § Scaffold](../../qbds-library/SKILL.md#scaffold)). Default to a client-side Vite SPA unless the brief says Next / SSR.
+Scaffold with the design system's setup script — do not hand-roll. The script and how to run it come from the active design-system skill (QBDS: [`qbds-library` § Scaffold](../qbds-library/SKILL.md#scaffold)). Default to a client-side Vite SPA unless the brief says Next / SSR.
 
 ## How the mode shapes later stages
 

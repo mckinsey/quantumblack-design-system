@@ -12,7 +12,7 @@ This stage is design-system-agnostic. **Default is QBDS** unless the user named 
 
 | Design system                | Open instead of (or alongside) this file                                                                                                                             |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| QBDS (`@qbds`) — **default** | [`qbds-library/reference/ui-structure.md`](../../qbds-library/reference/ui-structure.md) — it extends this schema with registry + examples gates and `uxAdjustments` |
+| QBDS (`@qbds`) — **default** | [`qbds-library/reference/ui-structure.md`](../qbds-library/reference/ui-structure.md) — it extends this schema with registry + examples gates and `uxAdjustments` |
 | Other / none                 | Use the schema below; resolve components from the host app’s own `components/ui` and its docs                                                                        |
 
 ## Rules (any design system)

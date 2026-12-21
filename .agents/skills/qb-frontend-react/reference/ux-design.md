@@ -7,7 +7,7 @@ Open only after `requirements.status` is `confirmed`. Turn the one goal into the
 Don't invent UX from the brief. Re-read the confirmed requirements, then look at what already exists:
 
 - The host or reference product (`hostApp`, anything named in `context`): shell, navigation, density, theme, existing patterns.
-- The design system's layout recipes, via its skill (QBDS: [`qbds-library`](../../qbds-library/SKILL.md)).
+- The design system's layout recipes, via its skill (QBDS: [`qbds-library`](../qbds-library/SKILL.md)).
 - Chart choice and titles: [charts.md](charts.md). How the delivery mode shapes UX: [delivery-modes.md](delivery-modes.md#how-the-mode-shapes-later-stages).
 
 Write what you find into `context`. If research raises a question the user must answer, ask; don't guess. Greenfield with no host: say so in `context`.
