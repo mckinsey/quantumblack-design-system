@@ -88,7 +88,7 @@ Do not tell the user they are done after the install command alone — name the 
 ### Component quirks
 
 - **`Card`**: no border by default (so `border-dashed` alone does nothing), and `CardContent` has no vertical padding; the inset comes from `CardHeader` (top) and `CardFooter` (bottom). Content-only cards need explicit `pt` / `pb` of `--card-inset`.
-- **`Skeleton`** uses `bg-accent`, which is not a QBDS token. Override at the call site, for example `bg-surface-tertiary`.
+- **`Skeleton`** uses `bg-accent`. In installed `globals.css`, `--color-accent` is already aliased to `--fill-subtle`, so the default skeleton fill is a QBDS fill in both themes. Prefer explicit `bg-fill-subtle` at the call site when you want canonical QBDS naming; only override when a different surface role is required.
 - **Icons** are Material Symbols ligatures from a web font. Until the font loads they show as text (`expand_more`), so wait before screenshots or text checks.
 - The installed QBDS files trigger `react/only-export-components` lint warnings. Leave them; they are installed code.
 
