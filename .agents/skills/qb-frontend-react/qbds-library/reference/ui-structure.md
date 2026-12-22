@@ -15,7 +15,7 @@ Full filled-in sample: [example-ui-structure.json](example-ui-structure.json).
 ## Checklist for every UI piece
 
 1. Find the `@qbds/<name>` in [`registry.json`](https://github.com/mckinsey/quantumblack-design-system/blob/main/registry.json). Use that exact name in `jsx`, `regions` and `installs`.
-2. Read its API: `src/components/ui/<name>.tsx` or `/r/<name>.json`.
+2. Read its API from `/r/<name>.json` or the component source on GitHub. Use `src/components/ui/<name>.tsx` only when the host app already has that component installed.
 3. Fetch its example and pick the one that fits the **use case** (e.g. sidebar → `SidebarApp` for an app shell). Record URL + example name on the region. Strip site-only imports (`@/components/registry/*`, `@/lib/demo-utils`) but keep the QBDS nesting.
 4. Example missing → use GitHub `src/app/demo/[name]/ui/<name>.tsx` and say so in `example`. Neither exists → note it and ask the user.
 5. Reuse the host's `components/ui` and existing patterns before creating anything.

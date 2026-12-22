@@ -78,7 +78,9 @@ Do not tell the user they are done after the install command alone — name the 
 - **`@qbds/sidebar`** — installable; use for app shells ([app-layout-archetypes.md](app-layout-archetypes.md)).
 - **No `@qbds/theme-toggle`** — hand-build from `Button` + Material Symbols.
 - **No `@qbds/menubar`**, **`@qbds/data-grid`** — not in registry; use fallbacks above.
-- **`date-picker` / `data-table` / `tag-group`** — recipes/examples, not installable components: the file lives under the site's demo folder, not `src/components/ui`. Install the pieces (`calendar`, `date-input`, `popover`, `field`) and copy the composition from `https://designsystem.quantumblack.com/examples/date-picker.json` (for example `DatePickerRange`) into a local component. Record that in `newComponents` with `checkedRegistry: true`.
+- **`date-picker`** — recipe/example, not installable: lives under the site demo folder. Install `calendar`, `date-input`, `popover`, `field` and copy from `https://designsystem.quantumblack.com/examples/date-picker.json` (e.g. `DatePickerRange`) into a local component. Record in `newComponents` with `checkedRegistry: true`.
+- **`data-table`** — recipe using `@qbds/table` and TanStack Table; copy from `https://designsystem.quantumblack.com/examples/data-table.json`.
+- **`tag-group`** — recipe using `tag`, `tag-toggle`, `avatar`; copy from `https://designsystem.quantumblack.com/examples/tag-group.json`.
 - **`DateInput`** is a native `<input type="date">`: its display format follows the browser locale and can't be forced.
 - Filter chips (toggle on/off, no X) → `@qbds/tag-toggle` + `aria-pressed` (not Tag-Dismissable / Badge).
 - Dark default: `class="dark"` / `className="dark"` on `<html>`; toggle `document.documentElement`.

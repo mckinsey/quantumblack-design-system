@@ -27,7 +27,7 @@ New app folder — never hand-roll:
 | Vite / SPA / unnamed    | [setup-qbds-vite.sh](reference/scripts/setup-qbds-vite.sh) **(default)** |
 | Next / SSR / App Router | [setup-qbds-next.sh](reference/scripts/setup-qbds-next.sh)               |
 
-`bash <path>/setup-qbds-vite.sh <folder>` (or next). Folder name only; optional extra `@qbds/…` args. Scripts reject any existing path (to scaffold into a folder that already has files, see [delivery-modes.md](../qb-frontend-react/reference/delivery-modes.md#new-app-folder)).
+`bash <path>/setup-qbds-vite.sh <folder>` (or next). Folder name only; optional extra `@qbds/…` args. Scripts reject any existing path (to scaffold into a folder that already has files, see [delivery-modes.md](../reference/delivery-modes.md#new-app-folder)).
 
 After scaffolding, the Vite starter's leftovers remain: replace the demo `App.tsx` / `App.css` / assets, set the real package name in `package.json`, and add a test runner (for example Vitest) if the brief asks for tests. The scaffold lints with oxlint, not ESLint.
 
