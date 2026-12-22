@@ -263,6 +263,13 @@ import {
   examples as selectExamples,
 } from '@/app/demo/[name]/ui/select';
 import {
+  SheetDemo,
+  SheetNoCloseButton,
+  SheetSide,
+  sheet,
+  examples as sheetExamples,
+} from '@/app/demo/[name]/ui/sheet';
+import {
   SidebarApp,
   SidebarNavMenuDemo,
   SidebarNavRailSizes,
@@ -611,6 +618,11 @@ export const exampleComponentMaps: Record<
     LabelSizes,
     LabelDisabled,
   },
+  sheet: {
+    SheetDemo,
+    SheetSide,
+    SheetNoCloseButton,
+  },
   popover: {
     PopoverDemo,
     PopoverSimple,
@@ -788,6 +800,7 @@ export const examplesMeta: Record<string, ExampleMeta[]> = {
   combobox: comboboxExamples,
   label: labelExamples,
   popover: popoverExamples,
+  sheet: sheetExamples,
   'radio-group': radioGroupExamples,
   'toggle-group': toggleGroupExamples,
   select: selectExamples,
@@ -926,6 +939,11 @@ export const demos: { [name: string]: Demo | NewDemo } = {
     ...label,
     examples: labelExamples,
     exampleComponents: exampleComponentMaps.label,
+  },
+  sheet: {
+    ...sheet,
+    examples: sheetExamples,
+    exampleComponents: exampleComponentMaps.sheet,
   },
   popover: {
     ...popover,

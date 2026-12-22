@@ -4,27 +4,37 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
 import {
-  ActivityHideProvider,
-  useOverlayActionsRef,
-  usePopupActivityRef,
-} from '@/hooks/use-close-on-activity-hide';
+  EscapeDismissRoot,
+  useEscapeDismiss,
+  useEscapeRef,
+} from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  const actionsRef = useOverlayActionsRef(props.actionsRef);
+  const state = useEscapeDismiss(props);
+
   return (
-    <ActivityHideProvider value={actionsRef}>
+    <EscapeDismissRoot state={state}>
       <PopoverPrimitive.Root
         data-slot="popover"
         {...props}
-        actionsRef={actionsRef}
+        open={state.open}
+        onOpenChange={state.onOpenChange}
       />
-    </ActivityHideProvider>
+    </EscapeDismissRoot>
   );
 }
 
-function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
+function PopoverTrigger({ ref, ...props }: PopoverPrimitive.Trigger.Props) {
+  const triggerRef = useEscapeRef<HTMLButtonElement>('trigger', ref);
+
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot="popover-trigger"
+      ref={triggerRef}
+      {...props}
+    />
+  );
 }
 
 function PopoverContent({
@@ -41,7 +51,8 @@ function PopoverContent({
     PopoverPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
   >) {
-  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
+  const popupRef = useEscapeRef<HTMLDivElement>('popup', ref);
+
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner

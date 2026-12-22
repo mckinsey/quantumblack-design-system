@@ -17,13 +17,13 @@
       ]
     },
     {
-      "name": "use-close-on-activity-hide",
+      "name": "use-escape-layers",
       "type": "registry:hook",
-      "title": "useCloseOnActivityHide",
-      "description": "Closes overlays (popover, menu, sheet, dialog, tooltip) when React Activity hides the subtree that holds them.",
+      "title": "Use Escape Layers",
+      "description": "Orders Escape across open overlays so the first keystroke closes only the topmost layer, not the dialog or sheet around a tooltip or popover.",
       "files": [
         {
-          "path": "src/hooks/use-close-on-activity-hide.ts",
+          "path": "src/hooks/use-escape-layers.tsx",
           "type": "registry:hook"
         }
       ]
@@ -309,7 +309,7 @@
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
         "__REGISTRY_URL__/r/button.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -328,7 +328,8 @@
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
-        "__REGISTRY_URL__/r/icon-shell.json"
+        "__REGISTRY_URL__/r/icon-shell.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -354,7 +355,7 @@
         "__REGISTRY_URL__/r/button.json",
         "__REGISTRY_URL__/r/icon.json",
         "__REGISTRY_URL__/r/icon-shell.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -548,7 +549,8 @@
         "__REGISTRY_URL__/r/input-group.json",
         "__REGISTRY_URL__/r/input.json",
         "__REGISTRY_URL__/r/button.json",
-        "__REGISTRY_URL__/r/icon.json"
+        "__REGISTRY_URL__/r/icon.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -582,7 +584,7 @@
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -619,7 +621,8 @@
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
         "__REGISTRY_URL__/r/icon-shell.json",
-        "__REGISTRY_URL__/r/input.json"
+        "__REGISTRY_URL__/r/input.json",
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -673,7 +676,7 @@
         "__REGISTRY_URL__/r/utils.json",
         "__REGISTRY_URL__/r/icon.json",
         "__REGISTRY_URL__/r/button.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {
@@ -917,7 +920,8 @@
           "type": "registry:file",
           "target": "styles/globals.css"
         }
-      ]
+      ],
+      "dependencies": ["react@^19.3.0", "react-dom@^19.3.0"]
     },
     {
       "name": "tooltip",
@@ -928,7 +932,7 @@
       "registryDependencies": [
         "__REGISTRY_URL__/r/theme.json",
         "__REGISTRY_URL__/r/utils.json",
-        "__REGISTRY_URL__/r/use-close-on-activity-hide.json"
+        "__REGISTRY_URL__/r/use-escape-layers.json"
       ],
       "files": [
         {

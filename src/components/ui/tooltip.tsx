@@ -5,10 +5,10 @@ import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
 import {
-  ActivityHideProvider,
-  useOverlayActionsRef,
-  usePopupActivityRef,
-} from '@/hooks/use-close-on-activity-hide';
+  EscapeDismissRoot,
+  useEscapeDismiss,
+  useEscapeRef,
+} from '@/hooks/use-escape-layers';
 import { cn } from '@/lib/utils';
 
 type TriggerDomProps = React.ComponentProps<'button'> & {
@@ -114,23 +114,27 @@ function TooltipProvider({
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-  const actionsRef = useOverlayActionsRef(props.actionsRef);
+  const state = useEscapeDismiss(props);
+
   return (
-    <ActivityHideProvider value={actionsRef}>
+    <EscapeDismissRoot state={state}>
       <TooltipPrimitive.Root
         data-slot="tooltip"
         {...props}
-        actionsRef={actionsRef}
+        open={state.open}
+        onOpenChange={state.onOpenChange}
       />
-    </ActivityHideProvider>
+    </EscapeDismissRoot>
   );
 }
 
 function TooltipTrigger({
   render,
   children,
+  ref,
   ...props
 }: TooltipPrimitive.Trigger.Props) {
+  const triggerRef = useEscapeRef<HTMLButtonElement>('trigger', ref);
   const resolvedRender = React.useMemo(() => {
     return (
       triggerProps: TriggerDomProps,
@@ -160,6 +164,7 @@ function TooltipTrigger({
   return (
     <TooltipPrimitive.Trigger
       data-slot="tooltip-trigger"
+      ref={triggerRef}
       {...props}
       render={resolvedRender}>
       {render ? children : null}
@@ -181,6 +186,7 @@ function TooltipContent({
     TooltipPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset'
   >) {
+  const popupRef = useEscapeRef<HTMLDivElement>('popup', ref);
   const getTextContent = (node: React.ReactNode): string => {
     if (typeof node === 'string') return node;
     if (typeof node === 'number') return String(node);
@@ -197,7 +203,6 @@ function TooltipContent({
     return '';
   };
 
-  const popupRef = usePopupActivityRef<HTMLDivElement>(ref);
   const textContent = getTextContent(children);
   const estimatedCharsPerLine = 35;
   const isMultiLine = textContent.length > estimatedCharsPerLine;
