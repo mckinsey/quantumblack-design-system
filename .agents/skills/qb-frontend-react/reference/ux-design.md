@@ -39,6 +39,18 @@ Before confirming, check coverage: **every `scope` item appears in a story, and 
       "interaction": "Filters narrow the table and charts. Clicking a row opens its detail. Export downloads a CSV. No rows: show an empty message in the table area. While loading: placeholders.",
       "leadsTo": "detail",
       "sketch": "+------------------------------+\n| Overview        [Status v]   |\n| [KPI] [KPI] [KPI]            |\n| [ chart ]  [ chart ]         |\n| [ activity table ........ ]  |\n+------------------------------+"
+    },
+    {
+      "id": "detail",
+      "title": "Activity detail",
+      "story": "An analyst opens a single activity from Overview to see everything recorded about it, then goes back to the list.",
+      "visual": [
+        "Back link to Overview and page title",
+        "Summary of the activity: status, owner, date",
+        "Timeline of changes, newest first"
+      ],
+      "interaction": "Back returns to Overview with the filters unchanged. Activity not found: show a message with a link back to Overview. While loading: placeholders.",
+      "sketch": "+------------------------------+\n| < Overview   Activity detail |\n| [status] [owner] [date]      |\n| [ timeline .............. ]  |\n+------------------------------+"
     }
   ]
 }
