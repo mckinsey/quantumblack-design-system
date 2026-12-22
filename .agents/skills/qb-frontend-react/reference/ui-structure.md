@@ -22,9 +22,9 @@ Look in this order and stop at the first source that answers:
 1. The host app's own `components/ui` (or equivalent) — skip when there is no host app yet.
 2. The design system's CLI or registry, when it has one (for example `shadcn search` / `shadcn view`), which lists real names and shows their source and usage demos.
 3. The design system's official docs, fetched now, not recalled from memory.
-4. The installed package's types, once it is installed.
+4. The installed package's types — only when the host app already has that package; skip for greenfield targets until stage 4.
 
-Whatever the source, a name is only real once it has been installed or has passed the type-check. Anything the design system lacks (a date picker in core MUI, for example) goes in `installs` as the extra package that provides it, or in `newComponents` as a composition, with that stated in `how`.
+For this stage, a component or package name is verified when registry, CLI, or official docs show it exists and fit the intended use. Installation and a passing type-check belong in [build-react-ui.md](build-react-ui.md), not here. Anything the design system lacks (a date picker in core MUI, for example) goes in `installs` as the extra package that provides it, or in `newComponents` as a composition, with that stated in `how`.
 
 ## Rules (any design system)
 

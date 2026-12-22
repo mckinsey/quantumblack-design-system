@@ -29,9 +29,11 @@ Read the host app or product if one is named; don't guess. Then settle these, as
 
 If the brief names an API or data file, **call it before confirming** — a spec can be out of date. Check the response body, not just the status: a dead service can return `200` with an HTML error page under a JSON `content-type`, so `res.ok` passes and `res.json()` throws.
 
-If it is unreachable, or you can't learn the response shape from the brief:
+If the call succeeds and the response shape is clear, record it under `assumptions` (field names, nesting, pagination). Do not ask for sample-only vs live-with-fallback when probing already settled the shape.
 
-1. Look for the shape elsewhere (the brief's repo, sample files, other docs) and say where it came from.
+If it is unreachable, or the shape is still unknown after probing and a quick check of the brief's repo, sample files, and other docs:
+
+1. Say what you tried and what is still missing.
 2. Ask the user, as one question in the batch: use typed sample data only, or live with sample data as the fallback. Say what changes with each.
 3. Record the answer in `assumptions`. For a live-with-fallback choice, add `constraints`: a typed client, a normalising layer, a visible "sample data" notice when the fallback is active, and fixtures small and deterministic enough to test against.
 4. Write field names you had to guess under `assumptions` so they are checked once the real API is up.
