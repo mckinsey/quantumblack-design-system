@@ -78,8 +78,18 @@ Do not tell the user they are done after the install command alone — name the 
 - **`@qbds/sidebar`** — installable; use for app shells ([app-layout-archetypes.md](app-layout-archetypes.md)).
 - **No `@qbds/theme-toggle`** — hand-build from `Button` + Material Symbols.
 - **No `@qbds/menubar`**, **`@qbds/data-grid`** — not in registry; use fallbacks above.
-- **`date-picker` / `data-table` / `tag-group`** — recipes/examples; read registry entry before relying on them.
+- **`date-picker`** — recipe/example, not installable: lives under the site demo folder. Install `calendar`, `date-input`, `popover`, `field` and copy from `https://designsystem.quantumblack.com/examples/date-picker.json` (e.g. `DatePickerRange`) into a local component. Record in `newComponents` with `checkedRegistry: true`.
+- **`data-table`** — recipe using `@qbds/table` and TanStack Table; copy from `https://designsystem.quantumblack.com/examples/data-table.json`.
+- **`tag-group`** — recipe using `tag`, `tag-toggle`, `avatar`; copy from `https://designsystem.quantumblack.com/examples/tag-group.json`.
+- **`DateInput`** is a native `<input type="date">`: its display format follows the browser locale and can't be forced.
 - Filter chips (toggle on/off, no X) → `@qbds/tag-toggle` + `aria-pressed` (not Tag-Dismissable / Badge).
 - Dark default: `class="dark"` / `className="dark"` on `<html>`; toggle `document.documentElement`.
+
+### Component quirks
+
+- **`Card`**: no border by default (so `border-dashed` alone does nothing), and `CardContent` has no vertical padding; the inset comes from `CardHeader` (top) and `CardFooter` (bottom). Content-only cards need explicit `pt` / `pb` of `--card-inset`.
+- **`Skeleton`** uses `bg-accent`. In installed `globals.css`, `--color-accent` is already aliased to `--fill-subtle`, so the default skeleton fill is a QBDS fill in both themes. Prefer explicit `bg-fill-subtle` at the call site when you want canonical QBDS naming; only override when a different surface role is required.
+- **Icons** are Material Symbols ligatures from a web font. Until the font loads they show as text (`expand_more`), so wait before screenshots or text checks.
+- The installed QBDS files trigger `react/only-export-components` lint warnings. Leave them; they are installed code.
 
 Stack: React 19 · TS · Tailwind v4 · Base UI + Radix · ECharts for charts (no QBDS chart package). Chart hex: [DESIGN.md § Chart colours](https://github.com/mckinsey/quantumblack-design-system/blob/main/docs/DESIGN.md#chart-colours) — no `echarts.registerTheme()`, no external JSON theme. Re-init on dark/light toggle.

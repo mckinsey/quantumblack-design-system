@@ -13,7 +13,18 @@ This stage is design-system-agnostic. **Default is QBDS** unless the user named 
 | Design system                | Open instead of (or alongside) this file                                                                                                                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | QBDS (`@qbds`) — **default** | [`qbds-library/reference/ui-structure.md`](../qbds-library/reference/ui-structure.md) — it extends this schema with registry + examples gates and `uxAdjustments` |
-| Other / none                 | Use the schema below; resolve components from the host app’s own `components/ui` and its docs                                                                     |
+| Other / none                 | Use the schema below; resolve components as described in [Resolving components](#resolving-components-without-a-design-system-skill)                              |
+
+## Resolving components without a design-system skill
+
+Look in this order and stop at the first source that answers:
+
+1. The host app's own `components/ui` (or equivalent) — skip when there is no host app yet.
+2. The design system's CLI or registry, when it has one (for example `shadcn search` / `shadcn view`), which lists real names and shows their source and usage demos.
+3. The design system's official docs, fetched now, not recalled from memory.
+4. The installed package's types — only when the host app already has that package; skip for greenfield targets until stage 4.
+
+For this stage, a component or package name is verified when registry, CLI, or official docs show it exists and fit the intended use. Installation and a passing type-check belong in [build-react-ui.md](build-react-ui.md), not here. Anything the design system lacks (a date picker in core MUI, for example) goes in `installs` as the extra package that provides it, or in `newComponents` as a composition, with that stated in `how`.
 
 ## Rules (any design system)
 
