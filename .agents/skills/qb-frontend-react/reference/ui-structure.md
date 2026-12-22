@@ -10,10 +10,10 @@ Map confirmed UX `context` and each `stories[]` entry (`story` / `visual` / `int
 
 This stage is design-system-agnostic. **Default is QBDS** unless the user named another design system (see [SKILL.md § Design system](../SKILL.md#design-system)). **How** you find components, usage examples, tokens and install names is owned by the active design-system skill.
 
-| Design system                | Open instead of (or alongside) this file                                                                                                                            |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Design system                | Open instead of (or alongside) this file                                                                                                                          |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | QBDS (`@qbds`) — **default** | [`qbds-library/reference/ui-structure.md`](../qbds-library/reference/ui-structure.md) — it extends this schema with registry + examples gates and `uxAdjustments` |
-| Other / none                 | Use the schema below; resolve components as described in [Resolving components](#resolving-components-without-a-design-system-skill)                                 |
+| Other / none                 | Use the schema below; resolve components as described in [Resolving components](#resolving-components-without-a-design-system-skill)                              |
 
 ## Resolving components without a design-system skill
 
